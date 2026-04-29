@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Sign Up | STACKLYMAX</title>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP for Premium Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --accent-red: #e50914;
+            --bg-dark: #0b0b0b;
+            --bg-card: #ffffff;
+            --text-main: #1a1a1a;
+            --text-muted: #666;
+            --input-bg: #f4f7f6;
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* login Page Specific Layout */
+        .login-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Ambient Background Pattern */
+        .bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("assets/auth_pattern.webp");
+            opacity: 0.5;
+            z-index: 1;
+        }
+
+        /* Auth Card */
+        .auth-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--bg-card);
+            border-radius: 24px;
+            box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.7);
+            padding: 40px 35px;
+            position: relative;
+            z-index: 20;
+            transform: scale(1);
+            overflow: hidden;
+        }
+
+        .logo-wrap {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-red);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 16px rgba(229, 9, 20, 0.3);
+        }
+
+        .logo-wrap i {
+            font-size: 1.6rem;
+            color: #fff;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .auth-header h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 5px;
+            letter-spacing: -0.5px;
+        }
+
+        .auth-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrap i.toggle-pass {
+            position: absolute;
+            right: 15px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .input-wrap i.toggle-pass:hover {
+            color: var(--accent-red);
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            outline: none;
+            transition: var(--transition-smooth);
+            appearance: none;
+        }
+
+        select {
+            cursor: pointer;
+            background-image: url("assets/chevron-down.webp");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 18px;
+        }
+
+        input:focus,
+        select:focus {
+            background: #fff;
+            border-color: var(--accent-red);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            font-size: 0.85rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .remember-me input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .forgot-pass {
+            color: var(--accent-red);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 16px;
+            background: var(--accent-red);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 10px 20px rgba(229, 9, 20, 0.2);
+        }
+
+        .btn-auth:hover {
+            background: #ff1f2d;
+            transform: translateY(-2px);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .auth-footer a {
+            color: var(--accent-red);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        #signup-container {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .auth-card {
+                margin: 0 20px;
+                padding: 40px 25px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .login-section {
+                padding: 100px 0 60px;
+            }
+        }
+    </style>
+</head>
+
+<body class="loading">
+
+    <!-- Revolver Preloader -->
+    <div id="preloader" class="rdr-loader-wrapper">
+        <div class="rdr-revolver-loader">
+            <div class="rdr-hammer"></div>
+            <div class="rdr-smoke-container">
+                <div class="rdr-smoke"></div>
+                <div class="rdr-smoke"></div>
+            </div>
+            <div class="rdr-sparks">
+                <div class="rdr-spark"></div>
+                <div class="rdr-spark"></div>
+                <div class="rdr-spark"></div>
+            </div>
+            <svg class="rdr-ring-svg" viewBox="0 0 100 100">
+                <circle class="rdr-ring-bg" cx="50" cy="50" r="45"></circle>
+                <circle class="rdr-ring-fill" cx="50" cy="50" r="45"></circle>
+            </svg>
+            <div class="rdr-cylinder">
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+            </div>
+            <div class="rdr-text-wrapper">
+                <span class="rdr-text">Loading</span>
+                <span class="rdr-text-sub">Story Mode</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header id="main-header">
+        <nav class="container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.webp" alt="STACKLYMAX Logo">
+            </a>
+
+            <!-- Desktop Navigation -->
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="login.html" class="btn-login" style="color: var(--accent-red);">Login</a></li>
+            </ul>
+
+            <!-- Mobile Toggle -->
+            <div class="menu-toggle" id="mobile-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+        <div class="drawer-header">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.webp" alt="STACKLYMAX Logo">
+            </a>
+            <div class="close-drawer" id="close-drawer">
+                <i class="fa-solid fa-xmark"></i>
+            </div>
+        </div>
+        <ul class="mobile-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="login.html" class="btn-login"
+                    style="margin-top: 20px; text-align: center; color: var(--accent-red);">Login</a></li>
+        </ul>
+    </div>
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+
+    <section class="login-section">
+        <div class="bg-pattern"></div>
+
+        <!-- Auth Card -->
+        <div class="auth-card" id="auth-card">
+            <div class="logo-wrap">
+                <i class="fa-solid fa-clapperboard"></i>
+            </div>
+
+            <!-- Login Container -->
+            <div id="login-container" class="form-container">
+                <div class="auth-header">
+                    <h2>Welcome Back</h2>
+                    <p>Login to access your STACKLYMAX account</p>
+                </div>
+
+                <form id="login-form-main">
+                    <div class="form-group">
+                        <label>Login As</label>
+                        <select id="login-role">
+                            <option value="admin">Administrator</option>
+                            <option value="subscriber">Premium Subscriber</option>
+                            <option value="customer">Viewer / Customer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="name@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <div class="input-wrap">
+                            <input type="password" class="password-field" placeholder="••••••••" required>
+                            <i class="fa-solid fa-eye toggle-pass"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-options" style="justify-content: flex-end;">
+                        <a href="404.html" class="forgot-pass">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-auth">Login to Dashboard</button>
+                </form>
+
+                <div class="auth-footer">
+                    Don't have an account? <a href="#" id="to-signup">Sign up</a>
+                </div>
+            </div>
+
+            <!-- Sign Up Container -->
+            <div id="signup-container" class="form-container">
+                <div class="auth-header">
+                    <h2>Create Account</h2>
+                    <p>Join the future of premium streaming</p>
+                </div>
+
+                <form id="signup-form-main">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Role</label>
+                            <select>
+                                <option value="admin">Administrator</option>
+                                <option value="subscriber">Premium Subscriber</option>
+                                <option value="customer">Viewer / Customer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="name@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" placeholder="Country / City">
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Password</label>
+                            <div class="input-wrap">
+                                <input type="password" class="password-field" placeholder="••••••••" required>
+                                <i class="fa-solid fa-eye toggle-pass"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm Password</label>
+                            <div class="input-wrap">
+                                <input type="password" class="password-field" placeholder="••••••••" required>
+                                <i class="fa-solid fa-eye toggle-pass"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-auth">Create Account</button>
+                </form>
+
+                <div class="auth-footer">
+                    Already have an account? <a href="#" id="to-login">Login</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium footer Section -->
+    <footer id="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <a href="index.html" class="footer-logo logo">
+                        <img src="assets/logo.webp" alt="STACKLYMAX Logo">
+                    </a>
+                    <p class="footer-desc">We deliver an effortless, refined viewing experience — with premium content
+                        designed to elevate your journey.</p>
+                    <div class="social-links">
+                        <a href="404.html" class="social-box"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="404.html" class="social-box"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="404.html" class="social-box"><i class="fa-brands fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Sections</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="404.html">Privacy Policy</a></li>
+                        <li><a href="404.html">Terms of Use</a></li>
+                        <li><a href="404.html">License</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col newsletter-col">
+                    <h4 class="footer-title">Newsletter</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Email Address" required>
+                        <button type="submit" class="btn btn-primary submit-btn">Submit</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; Copyright - STACKLYMAX | Designed by <span class="white">Stackly</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const card = document.getElementById('auth-card');
+            const loginContainer = document.getElementById('login-container');
+            const signupContainer = document.getElementById('signup-container');
+            const toSignup = document.getElementById('to-signup');
+            const toLogin = document.getElementById('to-login');
+
+            // Switch view GSAP
+            const switchView = (hide, show, direction) => {
+                const tl = gsap.timeline();
+                tl.to(hide.children, {
+                    opacity: 0,
+                    x: direction === 'left' ? -30 : 30,
+                    duration: 0.4,
+                    stagger: 0.05,
+                    ease: "power2.in"
+                })
+                    .call(() => {
+                        hide.style.display = 'none';
+                        show.style.display = 'block';
+                    })
+                    .fromTo(show.children,
+                        { opacity: 0, x: direction === 'left' ? 30 : -30 },
+                        { opacity: 1, x: 0, duration: 0.5, stagger: 0.08, ease: "power2.out" }
+                    );
+            };
+
+            toSignup?.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchView(loginContainer, signupContainer, 'left');
+            });
+
+            toLogin?.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchView(signupContainer, loginContainer, 'right');
+            });
+
+            document.querySelectorAll('.toggle-pass').forEach(eye => {
+                eye.addEventListener('click', function () {
+                    const input = this.previousElementSibling;
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        this.classList.replace('fa-eye', 'fa-eye-slash');
+                    } else {
+                        input.type = 'password';
+                        this.classList.replace('fa-eye-slash', 'fa-eye');
+                    }
+                });
+            });
+            document.getElementById('login-form-main')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const role = document.getElementById('login-role').value;
+
+                const email = document.querySelector('input[type="email"]').value;
+                localStorage.setItem('userEmail', email);
+
+                const redirects = {
+                    'admin': 'adminashboard.html',
+                    'subscriber': 'PremiumSubscriberdashboar.html',
+                    'customer': 'Customerdashboard.html'
+                };
+
+                const target = redirects[role] || 'index.html';
+
+                gsap.to(card, {
+                    scale: 0.9,
+                    opacity: 0,
+                    duration: 0.4,
+                    ease: "power2.in",
+                    onComplete: () => {
+                        window.location.href = target;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

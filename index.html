@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STACKLYMAX | Premium Streaming</title>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP for Premium Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="loading">
+    <!-- Revolver Preloader -->
+    <div id="preloader" class="rdr-loader-wrapper">
+        <div class="rdr-revolver-loader">
+            <div class="rdr-hammer"></div>
+
+            <div class="rdr-smoke-container">
+                <div class="rdr-smoke"></div>
+                <div class="rdr-smoke"></div>
+            </div>
+
+            <div class="rdr-sparks">
+                <div class="rdr-spark"></div>
+                <div class="rdr-spark"></div>
+                <div class="rdr-spark"></div>
+            </div>
+
+            <svg class="rdr-ring-svg" viewBox="0 0 100 100">
+                <circle class="rdr-ring-bg" cx="50" cy="50" r="45"></circle>
+                <circle class="rdr-ring-fill" cx="50" cy="50" r="45"></circle>
+            </svg>
+
+            <div class="rdr-cylinder">
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+            </div>
+
+            <div class="rdr-text-wrapper">
+                <span class="rdr-text">Loading</span>
+                <span class="rdr-text-sub">Story Mode</span>
+            </div>
+        </div>
+    </div>
+    <!-- Navigation Bar -->
+    <header id="main-header">
+        <nav class="container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.webp" alt="STACKLYMAX Logo">
+            </a>
+
+            <!-- Desktop Navigation -->
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="login.html" class="btn-login">Login</a></li>
+            </ul>
+
+            <!-- Mobile Toggle -->
+            <div class="menu-toggle" id="mobile-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+        <div class="drawer-header">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.webp" alt="STACKLYMAX Logo">
+            </a>
+            <div class="close-drawer" id="close-drawer">
+                <i class="fa-solid fa-xmark"></i>
+            </div>
+        </div>
+        <ul class="mobile-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="login.html" class="btn-login" style="margin-top: 20px; text-align: center;">Login</a></li>
+        </ul>
+    </div>
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div id="hero-slider">
+            <!-- Slides will be injected by JavaScript -->
+        </div>
+
+        <!-- Slider Controls -->
+        <div class="slider-controls">
+            <div id="hero-dots" class="dots-container">
+                <!-- Dots will be injected by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Now Section -->
+    <section id="trending">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge-trending">
+                    <i class="fa-solid fa-arrow-trend-up"></i> Trending Now
+                </div>
+                <h2 class="section-title">
+                    <div class="wave-container">
+                        <span class="wave-text">What's Hot Right Now</span>
+                    </div>
+                </h2>
+            </div>
+        </div>
+
+        <div class="carousel-container">
+            <div id="trending-carousel" class="carousel-track">
+                <!-- Movie cards will be injected by JavaScript twice for seamless loop -->
+            </div>
+        </div>
+    </section>
+
+    <!-- All Movies Grid Section -->
+    <section id="all-movies">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge-all">
+                    <i class="fa-solid fa-film"></i> All Movies
+                </div>
+                <h2 class="section-title">
+                    <div class="wave-container">
+                        <span class="wave-text">Endless Stories Await</span>
+                    </div>
+                </h2>
+            </div>
+
+            <div class="movies-grid">
+                <!-- Card 1 -->
+                <div class="all-movie-card">
+                    <span class="rating-badge"><i class="fa-solid fa-star"></i> 8.5</span>
+                    <img src="assets/151066-the-witcher-netflix-mobile-wallpaper-4k.webp" alt="The Witcher">
+                    <div class="card-overlay">
+                        <div class="overlay-top">
+                            <a href="404.html" class="icon-btn"><i class="fa-solid fa-plus"></i></a>
+                            <a href="404.html" class="icon-btn"><i class="fa-regular fa-heart"></i></a>
+                        </div>
+                        <div class="overlay-center">
+                            <a href="404.html" class="play-circle-red"><i class="fa-solid fa-play"></i></a>
+                        </div>
+                        <div class="overlay-bottom">
+                            <h3>The Witcher</h3>
+                            <div class="overlay-info">2024 • 2h 10min</div>
+                            <div class="overlay-genres">
+                                <span class="mini-tag">Fantasy</span>
+                                <span class="mini-tag">Action</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="all-movie-card">
+                    <span class="rating-badge"><i class="fa-solid fa-star"></i> 8.9</span>
+                    <img src="assets/219275-daredevil-netflix-movie-series-wallpaper.webp" alt="Daredevil">
+                    <div class="card-overlay">
+                        <div class="overlay-top">
+                            <a href="404.html" class="icon-btn"><i class="fa-solid fa-plus"></i></a>
+                            <a href="404.html" class="icon-btn"><i class="fa-regular fa-heart"></i></a>
+                        </div>
+                        <div class="overlay-center">
+                            <a href="404.html" class="play-circle-red"><i class="fa-solid fa-play"></i></a>
+                        </div>
+                        <div class="overlay-bottom">
+                            <h3>Daredevil</h3>
+                            <div class="overlay-info">2024 • 1h 45min</div>
+                            <div class="overlay-genres">
+                                <span class="mini-tag">Crime</span>
+                                <span class="mini-tag">Action</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="all-movie-card">
+                    <span class="rating-badge"><i class="fa-solid fa-star"></i> 8.2</span>
+                    <img src="assets/alin-surdu-j5GCqQM3eYA-unsplash.webp" alt="Alin's Journey">
+                    <div class="card-overlay">
+                        <div class="overlay-top">
+                            <a href="404.html" class="icon-btn"><i class="fa-solid fa-plus"></i></a>
+                            <a href="404.html" class="icon-btn"><i class="fa-regular fa-heart"></i></a>
+                        </div>
+                        <div class="overlay-center">
+                            <a href="404.html" class="play-circle-red"><i class="fa-solid fa-play"></i></a>
+                        </div>
+                        <div class="overlay-bottom">
+                            <h3>Alin's Journey</h3>
+                            <div class="overlay-info">2024 • 2h 15min</div>
+                            <div class="overlay-genres">
+                                <span class="mini-tag">Drama</span>
+                                <span class="mini-tag">Art</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="all-movie-card">
+                    <span class="rating-badge"><i class="fa-solid fa-star"></i> 8.7</span>
+                    <img src="assets/pexels-cottonbro-8263318.webp" alt="Neon Nights">
+                    <div class="card-overlay">
+                        <div class="overlay-top">
+                            <a href="404.html" class="icon-btn"><i class="fa-solid fa-plus"></i></a>
+                            <a href="404.html" class="icon-btn"><i class="fa-regular fa-heart"></i></a>
+                        </div>
+                        <div class="overlay-center">
+                            <a href="404.html" class="play-circle-red"><i class="fa-solid fa-play"></i></a>
+                        </div>
+                        <div class="overlay-bottom">
+                            <h3>Neon Nights</h3>
+                            <div class="overlay-info">2024 • 1h 55min</div>
+                            <div class="overlay-genres">
+                                <span class="mini-tag">Music</span>
+                                <span class="mini-tag">Pop</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="all-movie-card">
+                    <span class="rating-badge"><i class="fa-solid fa-star"></i> 9.1</span>
+                    <img src="assets/26770-netflix-wallpaper.webp" alt="STACKLYMAX Original">
+                    <div class="card-overlay">
+                        <div class="overlay-top">
+                            <a href="404.html" class="icon-btn"><i class="fa-solid fa-plus"></i></a>
+                            <a href="404.html" class="icon-btn"><i class="fa-regular fa-heart"></i></a>
+                        </div>
+                        <div class="overlay-center">
+                            <a href="404.html" class="play-circle-red"><i class="fa-solid fa-play"></i></a>
+                        </div>
+                        <div class="overlay-bottom">
+                            <h3>STACKLYMAX Original</h3>
+                            <div class="overlay-info">2023 • 2h 05min</div>
+                            <div class="overlay-genres">
+                                <span class="mini-tag">Drama</span>
+                                <span class="mini-tag">Mystery</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="all-movie-card">
+                    <span class="rating-badge"><i class="fa-solid fa-star"></i> 8.8</span>
+                    <img src="assets/343546-netflix-kingdom-wallpaper-hd-tv-series-4k-wallpaper-image.webp"
+                        alt="Undead Kingdom">
+                    <div class="card-overlay">
+                        <div class="overlay-top">
+                            <a href="404.html" class="icon-btn"><i class="fa-solid fa-plus"></i></a>
+                            <a href="404.html" class="icon-btn"><i class="fa-regular fa-heart"></i></a>
+                        </div>
+                        <div class="overlay-center">
+                            <a href="404.html" class="play-circle-red"><i class="fa-solid fa-play"></i></a>
+                        </div>
+                        <div class="overlay-bottom">
+                            <h3>Undead Kingdom</h3>
+                            <div class="overlay-info">2024 • 2h 20min</div>
+                            <div class="overlay-genres">
+                                <span class="mini-tag">History</span>
+                                <span class="mini-tag">Horror</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="all-movie-card">
+                    <span class="rating-badge"><i class="fa-solid fa-star"></i> 9.0</span>
+                    <img src="assets/pexels-davidgomes-3054218.webp" alt="Mountain Peak">
+                    <div class="card-overlay">
+                        <div class="overlay-top">
+                            <a href="404.html" class="icon-btn"><i class="fa-solid fa-plus"></i></a>
+                            <a href="404.html" class="icon-btn"><i class="fa-regular fa-heart"></i></a>
+                        </div>
+                        <div class="overlay-center">
+                            <a href="404.html" class="play-circle-red"><i class="fa-solid fa-play"></i></a>
+                        </div>
+                        <div class="overlay-bottom">
+                            <h3>Mountain Peak</h3>
+                            <div class="overlay-info">2024 • 2h 30min</div>
+                            <div class="overlay-genres">
+                                <span class="mini-tag">Nature</span>
+                                <span class="mini-tag">Adventure</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="all-movie-card">
+                    <span class="rating-badge"><i class="fa-solid fa-star"></i> 8.4</span>
+                    <img src="assets/143490-dark-wallpaper-netflix.webp" alt="Dark Horizon">
+                    <div class="card-overlay">
+                        <div class="overlay-top">
+                            <a href="404.html" class="icon-btn"><i class="fa-solid fa-plus"></i></a>
+                            <a href="404.html" class="icon-btn"><i class="fa-regular fa-heart"></i></a>
+                        </div>
+                        <div class="overlay-center">
+                            <a href="404.html" class="play-circle-red"><i class="fa-solid fa-play"></i></a>
+                        </div>
+                        <div class="overlay-bottom">
+                            <h3>Dark Horizon</h3>
+                            <div class="overlay-info">2023 • 2h 10min</div>
+                            <div class="overlay-genres">
+                                <span class="mini-tag">Thriller</span>
+                                <span class="mini-tag">Mystery</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Studios Section (Film Roll Marquee) -->
+    <section id="studios">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge-studios">
+                    <i class="fa-solid fa-building-columns"></i> Powerhouses
+                </div>
+                <h2 class="section-title">
+                    <div class="wave-container">
+                        <span class="wave-text">Studios & Partners</span>
+                    </div>
+                </h2>
+            </div>
+        </div>
+
+        <div class="studios-marquee">
+            <div class="studios-track">
+                <!-- Track 1 -->
+                <div class="studio-card"><img src="assets/2162.webp" alt="Studio 1"></div>
+                <div class="studio-card"><img src="assets/1852.webp" alt="Studio 2"></div>
+                <div class="studio-card"><img src="assets/79bd6023-0930-4f2f-a170-e68da3c86ce7.webp" alt="Studio 3">
+                </div>
+                <div class="studio-card"><img src="assets/20_11_2021_08.webp" alt="Studio 4"></div>
+                <div class="studio-card"><img src="assets/OIFIR60.webp" alt="Studio 5"></div>
+                <div class="studio-card"><img src="assets/SL.121019.25870.22.webp" alt="Studio 6"></div>
+                <div class="studio-card"><img src="assets/sl_121019_25870_81.webp" alt="Studio 7"></div>
+                <div class="studio-card"><img src="assets/sl_121019_25870_44.webp" alt="Studio 8"></div>
+                <div class="studio-card"><img src="assets/christmas_2012_new_2861.webp" alt="Studio 9">
+                </div>
+                <!-- Duplicate for seamless loop -->
+                <div class="studio-card"><img src="assets/2162.webp" alt="Studio 1"></div>
+                <div class="studio-card"><img src="assets/1852.webp" alt="Studio 2"></div>
+                <div class="studio-card"><img src="assets/79bd6023-0930-4f2f-a170-e68da3c86ce7.webp" alt="Studio 3">
+                </div>
+                <div class="studio-card"><img src="assets/20_11_2021_08.webp" alt="Studio 4"></div>
+                <div class="studio-card"><img src="assets/OIFIR60.webp" alt="Studio 5"></div>
+                <div class="studio-card"><img src="assets/SL.121019.25870.22.webp" alt="Studio 6"></div>
+                <div class="studio-card"><img src="assets/sl_121019_25870_81.webp" alt="Studio 7"></div>
+                <div class="studio-card"><img src="assets/sl_121019_25870_44.webp" alt="Studio 8"></div>
+                <div class="studio-card"><img src="assets/christmas_2012_new_2861.webp" alt="Studio 9">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section (Premium Glassmorphism) -->
+    <section id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge-all">
+                    <i class="fa-solid fa-credit-card" style="color: var(--accent-red);"></i> Membership
+                </div>
+                <h2 class="section-title">
+                    <div class="wave-container">
+                        <span class="wave-text">Choose Your Plan</span>
+                    </div>
+                </h2>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Basic Plan -->
+                <div class="pricing-card">
+                    <div class="card-plan">Basic</div>
+                    <div class="card-price">$9.99<span>/mo</span></div>
+                    <ul class="card-features">
+                        <li><i class="fa-solid fa-check"></i> 720p HD Quality</li>
+                        <li><i class="fa-solid fa-check"></i> Watch on 1 Device</li>
+                        <li><i class="fa-solid fa-check"></i> Limited Movies</li>
+                        <li class="disabled"><i class="fa-solid fa-xmark"></i> Ad-Free Experience</li>
+                        <li class="disabled"><i class="fa-solid fa-xmark"></i> Download to Watch</li>
+                    </ul>
+                    <a href="404.html" class="btn btn-pricing">Get Started</a>
+                </div>
+
+                <!-- Standard Plan (Highlighted) -->
+                <div class="pricing-card featured">
+                    <div class="most-popular">Most Popular</div>
+                    <div class="card-plan">Standard</div>
+                    <div class="card-price">$15.99<span>/mo</span></div>
+                    <ul class="card-features">
+                        <li><i class="fa-solid fa-check"></i> 1080p Full HD</li>
+                        <li><i class="fa-solid fa-check"></i> Watch on 2 Devices</li>
+                        <li><i class="fa-solid fa-check"></i> Unlimited Movies</li>
+                        <li><i class="fa-solid fa-check"></i> Ad-Free Experience</li>
+                        <li class="disabled"><i class="fa-solid fa-xmark"></i> Download to Watch</li>
+                    </ul>
+                    <a href="404.html" class="btn btn-primary btn-pricing">Get Standard</a>
+                </div>
+
+                <!-- Premium Plan -->
+                <div class="pricing-card">
+                    <div class="card-plan">Premium</div>
+                    <div class="card-price">$19.99<span>/mo</span></div>
+                    <ul class="card-features">
+                        <li><i class="fa-solid fa-check"></i> 4K + HDR Quality</li>
+                        <li><i class="fa-solid fa-check"></i> Watch on 4 Devices</li>
+                        <li><i class="fa-solid fa-check"></i> Unlimited Movies</li>
+                        <li><i class="fa-solid fa-check"></i> Ad-Free Experience</li>
+                        <li><i class="fa-solid fa-check"></i> Download to Watch</li>
+                    </ul>
+                    <a href="404.html" class="btn btn-pricing">Go Premium</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section (Interactive Split View) -->
+    <section id="faq">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge-all">
+                    <i class="fa-solid fa-circle-question" style="color: var(--accent-red);"></i> FAQ's
+                </div>
+                <h2 class="section-title">
+                    <div class="wave-container">
+                        <span class="wave-text">Everything You Need to Know</span>
+                    </div>
+                </h2>
+            </div>
+
+            <div class="faq-grid">
+                <!-- Left Column: Questions -->
+                <div class="faq-questions">
+                    <div class="faq-item active" data-index="0">
+                        <div class="faq-q-text">
+                            <span class="faq-number">1.</span>
+                            <span class="faq-question-label">What types of movies are available on this website?</span>
+                        </div>
+                        <div class="faq-icon"><i class="fa-solid fa-minus"></i></div>
+                    </div>
+                    <div class="faq-item" data-index="1">
+                        <div class="faq-q-text">
+                            <span class="faq-number">2.</span>
+                            <span class="faq-question-label">Do I need an account to watch movies?</span>
+                        </div>
+                        <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+                    </div>
+                    <div class="faq-item" data-index="2">
+                        <div class="faq-q-text">
+                            <span class="faq-number">3.</span>
+                            <span class="faq-question-label">Is watching movies on this website free?</span>
+                        </div>
+                        <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+                    </div>
+                    <div class="faq-item" data-index="3">
+                        <div class="faq-q-text">
+                            <span class="faq-number">4.</span>
+                            <span class="faq-question-label">Can I watch movies on my phone or tablet?</span>
+                        </div>
+                        <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+                    </div>
+                    <div class="faq-item" data-index="4">
+                        <div class="faq-q-text">
+                            <span class="faq-number">5.</span>
+                            <span class="faq-question-label">Are the movies safe and legal to watch?</span>
+                        </div>
+                        <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+                    </div>
+                    <div class="faq-item" data-index="5">
+                        <div class="faq-q-text">
+                            <span class="faq-number">6.</span>
+                            <span class="faq-question-label">How can I search for a specific movie?</span>
+                        </div>
+                        <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Answer Display -->
+                <div class="faq-answer-display">
+                    <h3>Question Answer:</h3>
+                    <div class="faq-divider"></div>
+                    <p id="faq-answer-text">We offer a wide variety of movies across all popular genres, including
+                        action, comedy, drama, horror, romance, thriller, animation, and documentaries. Our collection
+                        is regularly updated with the latest releases as well as timeless classics, so there's always
+                        something new to watch.</p>
+                    <div class="faq-footer-wrapper">
+                        <a href="404.html" class="faq-footer-link">Still Need Help? <i
+                                class="fa-solid fa-arrow-right"></i></a>
+                        <div class="faq-red-line"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premier Access Section (Vertical Thumbnail Slider) -->
+    <section id="premier-access">
+        <div class="premier-bg-overlay"></div>
+        <div class="premier-container">
+            <!-- Left Column: Main Content -->
+            <div class="premier-content">
+                <div class="premier-info-block" id="premier-info">
+                    <h1 id="premier-title">THE WITCHER</h1>
+                    <p id="premier-desc">Geralt of Rivia, a mutated monster-hunter for hire, journeys through a world of
+                        turmoil to find a child of prophecy.</p>
+                    <div class="premier-meta">
+                        <span id="premier-duration">2hr 15 mins</span>
+                        <span id="premier-genre" class="premier-badge">Action</span>
+                    </div>
+                    <a href="404.html" class="btn-play-premier">
+                        <i class="fa-solid fa-play"></i> PLAY NOW
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Column: Vertical Thumbnails -->
+            <div class="premier-sidebar">
+                <button class="thumb-nav-v up" id="premier-prev">
+                    <i class="fa-solid fa-chevron-up"></i>
+                </button>
+
+                <div class="thumb-list-wrapper">
+                    <div class="thumb-track" id="premier-thumb-track">
+                        <!-- Thumbnails injected by JS -->
+                    </div>
+                </div>
+
+                <button class="thumb-nav-v down" id="premier-next">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- Download CTA Banner -->
+    <section id="download-cta">
+        <div class="cta-container">
+            <div class="cta-content">
+                <h2 class="cta-title">Your Movie Adventure Starts Here!</h2>
+                <p class="cta-text">Your favorite movies, your way—watch anytime, explore new releases, and take the
+                    cinema with you. Entertainment, fully reimagined.</p>
+                <div class="cta-footer">
+                    <a href="404.html" class="cta-link">Download Our App <i class="fa-solid fa-arrow-right"></i></a>
+                    <div class="cta-red-line"></div>
+                </div>
+            </div>
+            <div class="cta-image-wrapper">
+                <img src="assets/pexels-pavel-danilyuk-7234272.webp" alt="Watch STACKLYMAX anywhere">
+            </div>
+        </div>
+    </section>
+
+    <!-- Movie Catalog Section (Expanding Hover Rows) -->
+    <section id="movie-catalog">
+        <div class="row-container">
+            <div class="section-header">
+                <div class="badge-all">
+                    <i class="fa-solid fa-fire" style="color: var(--accent-red);"></i> For You
+                </div>
+                <h2 class="section-title">
+                    <div class="wave-container">
+                        <span class="wave-text">Recommended for You</span>
+                    </div>
+                </h2>
+            </div>
+            <div class="movie-track-container">
+                <div class="movie-track" id="track-1">
+                    <!-- Movie cards populate here -->
+                </div>
+                <button class="track-nav prev" data-target="track-1"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="track-nav next" data-target="track-1"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <div class="row-container">
+            <div class="section-header">
+                <div class="badge-all">
+                    <i class="fa-solid fa-star" style="color: var(--accent-red);"></i> Tales
+                </div>
+                <h2 class="section-title">
+                    <div class="wave-container">
+                        <span class="wave-text">Top Tales</span>
+                    </div>
+                </h2>
+            </div>
+            <div class="movie-track-container">
+                <div class="movie-track" id="track-2">
+                    <!-- Movie cards populate here -->
+                </div>
+                <button class="track-nav prev" data-target="track-2"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="track-nav next" data-target="track-2"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Detail Modal (Cinematic Details) -->
+    <div id="catalog-modal" class="modal">
+        <div class="modal-overlay" id="catalog-overlay"></div>
+        <div class="modal-content catalog-modal-content">
+            <button class="close-modal" id="close-catalog-modal">&times;</button>
+            <div class="skeleton-loader">
+                <div class="skeleton-player shimmer"></div>
+                <div class="skeleton-text-lg shimmer"></div>
+                <div class="skeleton-text-md shimmer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Player Modal -->
+    <div id="video-modal" class="modal">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-content">
+            <button id="close-modal" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="video-container">
+                <!-- Simulated Video Player -->
+                <div class="video-placeholder">
+                    <i class="fa-solid fa-play"></i>
+                    <p>Playing Video Content...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Premium footer Section -->
+    <footer id="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: Branding & Socials -->
+                <div class="footer-col brand-col">
+                    <a href="index.html" class="footer-logo logo">
+                        <img src="assets/logo.webp" alt="STACKLYMAX Logo">
+                    </a>
+                    <p class="footer-desc">We deliver an effortless, refined viewing experience — with premium content
+                        designed to elevate your journey, lifestyle, and every destination.</p>
+                    <div class="social-links">
+                        <a href="404.html" class="social-box"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="404.html" class="social-box"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="404.html" class="social-box"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="404.html" class="social-box"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Sections -->
+                <div class="footer-col">
+                    <h4 class="footer-title">Sections</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fa-solid fa-arrow-right"></i> Home</a></li>
+                        <li><a href="aboutus.html"><i class="fa-solid fa-arrow-right"></i> About Us</a></li>
+                        <li><a href="services.html"><i class="fa-solid fa-arrow-right"></i> Services</a></li>
+                        <li><a href="blog.html"><i class="fa-solid fa-arrow-right"></i> Blog</a></li>
+                        <li><a href="contact.html"><i class="fa-solid fa-arrow-right"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Pages -->
+                <div class="footer-col">
+                    <h4 class="footer-title">Pages</h4>
+                    <ul class="footer-links">
+                        <li><a href="404.html"><i class="fa-solid fa-arrow-right"></i> Home</a></li>
+                        <li><a href="404.html"><i class="fa-solid fa-arrow-right"></i> License</a></li>
+                        <li><a href="404.html"><i class="fa-solid fa-arrow-right"></i> Changelog</a></li>
+                        <li><a href="404.html"><i class="fa-solid fa-arrow-right"></i> Style Guide</a></li>
+                        <li><a href="404.html"><i class="fa-solid fa-arrow-right"></i> Movie Detail</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Newsletter -->
+                <div class="footer-col newsletter-col">
+                    <h4 class="footer-title">Newsletter</h4>
+                    <p class="newsletter-text">Join our circle and be the first to hear about new movies, special
+                        experiences, and curated offers.</p>
+                    <form class="newsletter-form" action="404.html" method="GET">
+                        <div class="input-group">
+                            <input type="email" placeholder="Email Address" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary submit-btn">Submit</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; Copyright - STACKLYMAX | Designed by <span class="white">Stackly</span>
+                    - License Powered by <span class="red">stackly</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

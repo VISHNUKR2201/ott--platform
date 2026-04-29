@@ -1,0 +1,260 @@
+/* 
+    Kitchen Max Hero Section
+    Theme: Modern Culinary with Aged Film Aesthetic
+*/
+
+:root {
+    --bg-color: #fcfcfc;
+    --text-main: #1a1a1a;
+    --text-sub: #555;
+    --accent-color: #d4a373;
+    /* Sophisticated gold/earthy tone */
+    --film-bg: #111;
+    --sprocket-color: #222;
+    --film-border-width: 30px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow: hidden;
+    /* Hero focus */
+}
+
+/* 1. Header & Navigation */
+.main-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 6%;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo .accent {
+    color: var(--accent-color);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);
+}
+
+/* 2. Hero Layout */
+.hero-container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+.content-col {
+    width: 60%;
+    display: flex;
+    align-items: center;
+    padding-left: 8%;
+    padding-right: 4%;
+    background: radial-gradient(circle at 10% 50%, #fff 0%, #f4f4f4 100%);
+}
+
+.hero-text-wrapper {
+    max-width: 600px;
+}
+
+.trending-tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.main-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    line-height: 1.1;
+    margin-bottom: 30px;
+    color: #000;
+}
+
+.main-heading .accent {
+    color: var(--accent-color);
+    font-style: italic;
+}
+
+.sub-description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-sub);
+    margin-bottom: 40px;
+    max-width: 500px;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 18px 45px;
+    background-color: #000;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: 0;
+    transition: all 0.3s ease;
+    border: 1px solid #000;
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: #000;
+}
+
+/* 3. Animation Column (Film Strips) */
+.animation-col {
+    width: 40%;
+    position: relative;
+    background-color: #000;
+    overflow: hidden;
+}
+
+.film-container {
+    display: flex;
+    gap: 15px;
+    /* Tight gap between strips */
+    height: 100%;
+    padding: 0 10px;
+}
+
+.film-track {
+    flex: 1;
+    height: 100%;
+    position: relative;
+    background-color: var(--film-bg);
+    border-left: 2px solid #222;
+    border-right: 2px solid #222;
+}
+
+/* Film Roll Aesthetic: Sprocket Holes */
+.film-track::before,
+.film-track::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 12px;
+    height: 100%;
+    z-index: 10;
+    background-image: repeating-linear-gradient(to bottom,
+            transparent 0,
+            transparent 15px,
+            var(--sprocket-color) 15px,
+            var(--sprocket-color) 35px);
+}
+
+.film-track::before {
+    left: 8px;
+}
+
+.film-track::after {
+    right: 8px;
+}
+
+/* Aged Texture Overlay */
+.animation-col::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/black-paper.png');
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.film-strip-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 30px;
+    /* Room for sprocket holes */
+}
+
+.film-item {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 4px;
+    overflow: hidden;
+    filter: sepia(0.2) contrast(1.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.film-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.film-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .hero-container {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .content-col,
+    .animation-col {
+        width: 100%;
+    }
+
+    .content-col {
+        padding: 120px 6%;
+        padding-bottom: 60px;
+    }
+
+    .animation-col {
+        height: 600px;
+    }
+
+    .main-heading {
+        font-size: 3.5rem;
+    }
+}

@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Premium | STACKLYMAX</title>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        /* REVOLVER PRELOADER STYLES */
+        .rdr-loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: #000;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s;
+        }
+
+        .rdr-loader-wrapper.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .rdr-revolver-loader {
+            --rdr-red: #e50914;
+            --rdr-red-dark: #8a0000;
+            --rdr-brass: #d4af37;
+            --rdr-brass-dark: #997c1f;
+            --rdr-metal: #1a1a1a;
+            --rdr-metal-highlight: #333;
+            --rdr-paper: #ffffff;
+            --rdr-smoke: rgba(200, 200, 200, 0.1);
+            --rdr-spark: #ffaa00;
+            --rdr-size: 8em;
+            position: relative;
+            width: var(--rdr-size);
+            height: var(--rdr-size);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            animation: rdr-recoil-shock 4.5s ease-out infinite;
+        }
+
+        .rdr-hammer {
+            position: absolute;
+            top: -15%;
+            width: 1.5em;
+            height: 4em;
+            background: linear-gradient(to bottom, #222, #000);
+            border: 1px solid #333;
+            border-radius: 4px;
+            z-index: 0;
+            transform-origin: bottom center;
+            animation: rdr-hammer-action 4.5s infinite;
+        }
+
+        .rdr-ring-svg {
+            position: absolute;
+            width: 110%;
+            height: 110%;
+            transform: rotate(-90deg);
+            z-index: 1;
+        }
+
+        .rdr-ring-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.05);
+            stroke-width: 1;
+        }
+
+        .rdr-ring-fill {
+            fill: none;
+            stroke: var(--rdr-red);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-dasharray: 283;
+            stroke-dashoffset: 283;
+            animation: rdr-fill-ring 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .rdr-smoke-container {
+            position: absolute;
+            top: -30%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+
+        .rdr-smoke {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            width: 2em;
+            height: 4em;
+            background: radial-gradient(ellipse at center, var(--rdr-smoke) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            transform-origin: bottom center;
+            animation: rdr-smoke-rise 4.5s ease-out infinite;
+            filter: blur(5px);
+        }
+
+        .rdr-smoke:nth-child(2) {
+            width: 3.5em;
+            left: 40%;
+            animation-delay: 2.2s;
+        }
+
+        .rdr-spark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 3px;
+            height: 1px;
+            background: var(--rdr-spark);
+            opacity: 0;
+            animation: rdr-spark-fly 4.5s linear infinite;
+        }
+
+        .rdr-spark:nth-child(1) {
+            transform: rotate(15deg);
+            animation-delay: 1.6s;
+        }
+
+        .rdr-spark:nth-child(2) {
+            transform: rotate(-45deg);
+            animation-delay: 1.7s;
+        }
+
+        .rdr-spark:nth-child(3) {
+            transform: rotate(80deg);
+            animation-delay: 1.65s;
+        }
+
+        .rdr-cylinder {
+            position: relative;
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(circle at 30% 30%, var(--rdr-metal-highlight), var(--rdr-metal));
+            border-radius: 50%;
+            border: 1px solid #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: rdr-spin-cylinder 4.5s cubic-bezier(0.6, -0.28, 0.735, 0.045) infinite;
+            z-index: 2;
+        }
+
+        .rdr-cylinder::after {
+            content: "";
+            position: absolute;
+            width: 1.4em;
+            height: 1.4em;
+            background: radial-gradient(circle, #444, #111);
+            border: 1px solid #222;
+            border-radius: 50%;
+            z-index: 4;
+        }
+
+        .rdr-chamber {
+            position: absolute;
+            width: 1.9em;
+            height: 1.9em;
+            background-color: #050505;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .rdr-bullet {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--rdr-brass) 30%, var(--rdr-brass-dark) 70%);
+            transform: scale(0);
+            animation: rdr-load-bullet 4.5s infinite;
+        }
+
+        .rdr-dead-eye-x {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 5;
+            opacity: 0;
+            animation: rdr-paint-x 4.5s infinite;
+        }
+
+        .rdr-dead-eye-x::before,
+        .rdr-dead-eye-x::after {
+            content: "";
+            position: absolute;
+            width: 80%;
+            height: 3px;
+            background-color: #ff0000;
+            border-radius: 2px;
+        }
+
+        .rdr-dead-eye-x::before {
+            transform: rotate(45deg);
+        }
+
+        .rdr-dead-eye-x::after {
+            transform: rotate(-45deg);
+        }
+
+        .rdr-text-wrapper {
+            position: absolute;
+            bottom: -5em;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .rdr-text {
+            color: var(--rdr-paper);
+            font-size: 1.4em;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .rdr-text-sub {
+            color: var(--rdr-red);
+            font-size: 0.75em;
+            letter-spacing: 0.25em;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 0.5em;
+            animation: rdr-fade-text 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes rdr-recoil-shock {
+
+            0%,
+            54% {
+                transform: translateY(0);
+            }
+
+            55% {
+                transform: translateY(2px);
+            }
+
+            62% {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes rdr-hammer-action {
+            0% {
+                transform: translateY(0);
+            }
+
+            10%,
+            15% {
+                transform: translateY(1.5em) rotate(-10deg);
+            }
+
+            35%,
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes rdr-spin-cylinder {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            15% {
+                transform: rotate(-60deg);
+            }
+
+            40%,
+            100% {
+                transform: rotate(720deg);
+            }
+        }
+
+        @keyframes rdr-fill-ring {
+
+            0%,
+            50% {
+                stroke-dashoffset: 283;
+            }
+
+            90%,
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes rdr-load-bullet {
+
+            0%,
+            55%,
+            100% {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            60%,
+            90% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes rdr-paint-x {
+
+            0%,
+            60%,
+            100% {
+                opacity: 0;
+            }
+
+            62%,
+            85% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes rdr-spark-fly {
+
+            0%,
+            35%,
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+
+            36% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            45% {
+                transform: translate(30px, -30px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rdr-smoke-rise {
+            0% {
+                transform: translateX(-50%) translateY(0) scale(0.5);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: translateX(-50%) translateY(-20px) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rdr-fade-text {
+            from {
+                opacity: 0.5;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .rdr-chamber:nth-child(1) {
+            transform: rotate(0deg) translate(2.3em);
+        }
+
+        .rdr-chamber:nth-child(2) {
+            transform: rotate(60deg) translate(2.3em);
+        }
+
+        .rdr-chamber:nth-child(3) {
+            transform: rotate(120deg) translate(2.3em);
+        }
+
+        .rdr-chamber:nth-child(4) {
+            transform: rotate(180deg) translate(2.3em);
+        }
+
+        .rdr-chamber:nth-child(5) {
+            transform: rotate(240deg) translate(2.3em);
+        }
+
+        .rdr-chamber:nth-child(6) {
+            transform: rotate(300deg) translate(2.3em);
+        }
+
+        .loading {
+            overflow: hidden;
+        }
+
+        :root {
+            --dashboard-bg: #080808;
+            --sidebar-bg: #000000;
+            --accent-gold: #d4af37;
+            --accent-amber: #ffbf00;
+            --white: #ffffff;
+            --text-main: #ffffff;
+            --text-muted: #888888;
+            --card-bg: #111111;
+            --sidebar-width: 260px;
+            --accent-red: #ff4444;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: black;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .avatar:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .user-profile-container {
+            position: relative;
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: calc(100% + 15px);
+            right: 0;
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 24px;
+            padding: 28px;
+            min-width: 300px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.05);
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2000;
+        }
+
+        .profile-dropdown.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dropdown-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .avatar-large {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: black;
+            box-shadow: 0 12px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .dropdown-user-info {
+            line-height: 1.4;
+            text-align: left;
+        }
+
+        .dropdown-user-email {
+            font-weight: 700;
+            color: white;
+            font-size: 1rem;
+            word-break: break-all;
+        }
+
+        .dropdown-user-role {
+            font-size: 0.7rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(212, 175, 55, 0.2), transparent);
+            margin: 20px 0;
+        }
+
+        .dropdown-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 12px 0;
+            transition: var(--transition);
+        }
+
+        .dropdown-link i {
+            width: 20px;
+            text-align: center;
+            color: var(--accent-gold);
+            opacity: 0.8;
+        }
+
+        .dropdown-link:hover {
+            color: white;
+            transform: translateX(8px);
+        }
+
+        .dropdown-link:hover i {
+            opacity: 1;
+        }
+
+        /* NEW ELITE OVERVIEW STYLES */
+        .grid-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 40px 0 25px;
+        }
+
+        .grid-header h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.5px;
+        }
+
+        .elite-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .elite-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .elite-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .elite-card-img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+        }
+
+        .elite-card-body {
+            padding: 20px;
+        }
+
+        .elite-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            color: var(--accent-gold);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.65rem;
+            font-weight: 800;
+            border: 1px solid var(--accent-gold);
+        }
+
+        /* Graph Styles */
+        .insights-section {
+            background: linear-gradient(145deg, #111, #080808);
+            padding: 35px;
+            border-radius: 30px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            margin: 40px 0;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .graph-container {
+            height: 220px;
+            display: flex;
+            align-items: flex-end;
+            gap: 15px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #222;
+        }
+
+        .graph-bar-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .graph-bar {
+            width: 100%;
+            background: linear-gradient(to top, var(--accent-gold), var(--accent-amber));
+            border-radius: 8px 8px 2px 2px;
+            transition: var(--transition);
+            opacity: 0.8;
+            position: relative;
+        }
+
+        .graph-bar:hover {
+            opacity: 1;
+            filter: brightness(1.2);
+        }
+
+        .graph-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* OFFLINE LIBRARY ENHANCEMENTS */
+        .storage-analysis {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 30px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+
+        .storage-analysis:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            background: rgba(255, 255, 255, 0.03);
+            transform: translateY(-5px);
+        }
+
+        .storage-bar-multi {
+            height: 12px;
+            background: #222;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            margin: 20px 0;
+        }
+
+        .storage-segment {
+            height: 100%;
+            transition: width 1s ease-in-out;
+        }
+
+        .storage-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .collection-card {
+            background: var(--card-bg);
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .collection-card:hover {
+            transform: scale(1.02);
+            border-color: var(--accent-gold);
+        }
+
+        .collection-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--accent-gold);
+            color: black;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.6rem;
+            font-weight: 800;
+        }
+
+        .sync-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, transparent 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 25px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        /* PLATINUM PERKS ENHANCEMENTS */
+        .status-hero {
+            background: radial-gradient(circle at 70% 50%, rgba(212, 175, 55, 0.15), transparent), #111;
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .status-hero::after {
+            content: '💎';
+            position: absolute;
+            right: 5%;
+            font-size: 8rem;
+            opacity: 0.1;
+            transform: rotate(15deg);
+        }
+
+        .perk-stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .perk-stat-card {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 20px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .vip-offer-card {
+            background: #181818;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .vip-offer-card:hover {
+            border-color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.02);
+        }
+
+        .offer-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 0;
+            font-size: 1.5rem;
+        }
+
+        /* Responsive Improvements for Storage Card */
+        @media (max-width: 576px) {
+            .storage-analysis {
+                padding: 20px;
+            }
+
+            .storage-analysis > div:first-child {
+                flex-direction: column;
+                align-items: flex-start !important;
+                gap: 10px;
+                margin-bottom: 15px;
+            }
+
+            .storage-legend {
+                gap: 10px 20px;
+            }
+        }
+
+
+        .toggle-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .toggle-item:last-child {
+            border-bottom: none;
+        }
+
+        .toggle-switch {
+            width: 44px;
+            height: 22px;
+            background: #333;
+            border-radius: 20px;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .toggle-switch.active {
+            background: var(--accent-gold);
+        }
+
+        .toggle-thumb {
+            position: absolute;
+            left: 3px;
+            top: 3px;
+            width: 16px;
+            height: 16px;
+            background: #888;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .toggle-switch.active .toggle-thumb {
+            left: 25px;
+            background: white;
+        }
+
+        body.loading {
+            overflow: hidden !important;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--dashboard-bg);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--sidebar-bg);
+            display: flex;
+            flex-direction: column;
+            padding: 35px 0;
+            z-index: 1000;
+            position: relative;
+            border-right: 1px solid rgba(212, 175, 55, 0.1);
+            transition: var(--transition);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 25px;
+            margin-bottom: 50px;
+            text-decoration: none;
+        }
+
+        .logo-area img {
+            height: 40px;
+        }
+
+        .nav-links {
+            list-style: none;
+            flex: 1;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 16px 25px;
+            color: rgba(255, 255, 255, 0.4);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.03);
+        }
+
+        .nav-link.active {
+            color: var(--accent-gold);
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.1) 0%, transparent 100%);
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        /* Main Container */
+        .main-container {
+            flex: 1;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .top-header {
+            height: 90px;
+            background: var(--sidebar-bg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 45px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.05);
+            z-index: 900;
+        }
+
+        .mobile-nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--accent-gold);
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+
+        .premium-badge {
+            background: linear-gradient(45deg, var(--accent-gold), #ffbf00);
+            color: black;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-gold), #8a6d1e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1rem;
+            color: black;
+            border: 2px solid var(--dashboard-bg);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* View Management */
+        .view-wrapper {
+            flex: 1;
+            position: relative;
+            overflow-y: auto;
+            background: var(--dashboard-bg);
+            padding: 45px;
+        }
+
+        .view-section {
+            position: absolute;
+            top: 45px;
+            left: 45px;
+            right: 45px;
+            display: none;
+            opacity: 0;
+            padding-bottom: 50px;
+        }
+
+        .view-section.active {
+            display: block;
+            opacity: 1;
+            position: relative;
+            top: 0;
+            left: 0;
+            right: 0;
+        }
+
+        /* Hero Elite Card */
+        .elite-hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+            padding: 60px;
+            border-radius: 35px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            margin-bottom: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .elite-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .elite-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+        }
+
+        .elite-hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            background: linear-gradient(to bottom, #fff, #888);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .elite-hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        /* Stats Grid (Gold Style) */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.02);
+            transform: translateY(-8px);
+        }
+
+        .stat-icon {
+            color: var(--accent-gold);
+            font-size: 1.6rem;
+            margin-bottom: 18px;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        /* Devices View */
+        .device-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .device-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: var(--transition);
+        }
+
+        .device-card.active {
+            border-color: #1ed760;
+            background: rgba(30, 215, 96, 0.02);
+        }
+
+        .device-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .device-status {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        /* Download Progress */
+        .download-item {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 18px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .download-thumb {
+            width: 120px;
+            height: 70px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #222;
+            border-radius: 10px;
+            flex: 1;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-gold);
+            transition: width 0.5s ease;
+        }
+
+        /* Table Style */
+        .billing-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .billing-table th {
+            text-align: left;
+            padding: 15px 25px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.02);
+            text-transform: uppercase;
+        }
+
+        .billing-table td {
+            padding: 20px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 0.9rem;
+        }
+
+        /* Sidebar Toggle Overlay */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 999;
+        }
+
+        .sidebar-close {
+            display: none;
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: none;
+            border: none;
+            color: var(--accent-gold);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* Media Queries */
+        @media (max-width: 1200px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .elite-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -100%;
+                top: 0;
+                bottom: 0;
+                width: 280px;
+                z-index: 1000;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .sidebar-overlay.active {
+                display: block;
+            }
+
+            .sidebar-close {
+                display: block;
+            }
+
+            .mobile-nav-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                margin-left: -10px;
+            }
+
+            .top-header {
+                height: 70px;
+                padding: 0 20px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 15px;
+            }
+
+            .view-wrapper {
+                padding: 30px 15px;
+            }
+
+            .view-section {
+                left: 0;
+                right: 0;
+                padding: 0 15px;
+                top: 0;
+            }
+
+            .elite-hero {
+                padding: 40px 20px;
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+                border-radius: 20px;
+            }
+
+            .elite-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .elite-content {
+                max-width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .elite-hero::after {
+                display: none;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .insights-section {
+                padding: 25px 20px;
+                grid-template-columns: 1fr;
+                gap: 35px;
+                text-align: center;
+            }
+
+            .graph-container {
+                width: 100%;
+                height: 180px;
+                justify-content: center;
+            }
+
+            .billing-table th,
+            .billing-table td {
+                padding: 12px 15px;
+                font-size: 0.8rem;
+            }
+
+            .diamond-card {
+                width: 100% !important;
+                height: auto !important;
+                aspect-ratio: 1.6 / 1;
+                padding: 20px !important;
+                margin: 0 auto;
+            }
+
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .toggle-group {
+                padding: 20px;
+            }
+
+            .grid-header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .elite-grid {
+                grid-template-columns: 1fr;
+                justify-items: center;
+            }
+
+            .elite-card {
+                width: 100%;
+                max-width: 350px;
+            }
+
+            .status-hero {
+                padding: 30px 20px;
+                text-align: center;
+            }
+
+            .status-hero::after {
+                display: none;
+            }
+
+            .perk-stat-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .download-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .download-thumb {
+                width: 100%;
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+
+<body class="loading">
+    <!-- Revolver Preloader -->
+    <div id="preloader" class="rdr-loader-wrapper">
+        <div class="rdr-revolver-loader">
+            <div class="rdr-hammer"></div>
+            <div class="rdr-smoke-container">
+                <div class="rdr-smoke"></div>
+                <div class="rdr-smoke"></div>
+            </div>
+            <div class="rdr-sparks">
+                <div class="rdr-spark"></div>
+                <div class="rdr-spark"></div>
+                <div class="rdr-spark"></div>
+            </div>
+            <svg class="rdr-ring-svg" viewBox="0 0 100 100">
+                <circle class="rdr-ring-bg" cx="50" cy="50" r="45"></circle>
+                <circle class="rdr-ring-fill" cx="50" cy="50" r="45"></circle>
+            </svg>
+            <div class="rdr-cylinder">
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+            </div>
+            <div class="rdr-text-wrapper">
+                <span class="rdr-text">Loading</span>
+                <span class="rdr-text-sub">Elite Portal</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <button class="sidebar-close" id="sidebarClose">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <a href="index.html" class="logo-area">
+            <img src="assets/logo.webp" alt="Logo" style="height: 35px;">
+        </a>
+        <ul class="nav-links">
+            <li>
+                <div class="nav-link active" data-view="overview">
+                    <i class="fa-solid fa-gem"></i>
+                    <span>Elite Overview</span>
+                </div>
+            </li>
+            <li>
+                <div class="nav-link" data-view="devices">
+                    <i class="fa-solid fa-desktop"></i>
+                    <span>Device Manager</span>
+                </div>
+            </li>
+            <li>
+                <div class="nav-link" data-view="downloads">
+                    <i class="fa-solid fa-cloud-arrow-down"></i>
+                    <span>Offline Library</span>
+                </div>
+            </li>
+            <li>
+                <div class="nav-link" data-view="billing">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <span>Diamond Billing</span>
+                </div>
+            </li>
+            <li>
+                <div class="nav-link" data-view="perks">
+                    <i class="fa-solid fa-crown"></i>
+                    <span>Platinum Perks</span>
+                </div>
+            </li>
+            <li>
+                <div class="nav-link" data-view="settings">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Elite Settings</span>
+                </div>
+            </li>
+        </ul>
+        <div style="padding: 0 25px 30px; margin-top: auto; display: flex; flex-direction: column; gap: 10px;">
+            <a href="index.html" class="nav-link" style="padding: 10px 0;">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Home</span>
+            </a>
+            <a href="login.html" class="nav-link" style="padding: 10px 0; color: var(--accent-red); font-weight: 700;">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Top Header -->
+        <header class="top-header">
+            <button class="mobile-nav-toggle" id="mobileToggle">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+
+            <div class="premium-badge">
+                <i class="fa-solid fa-star"></i>
+                PREMIUM PLUS ELITE
+            </div>
+
+            <div class="user-actions">
+                <div style="position: relative; cursor: pointer;">
+                    <i class="fa-regular fa-bell" style="font-size: 1.3rem; color: var(--text-muted);"></i>
+                    <span
+                        style="position: absolute; top: -5px; right: -5px; width: 8px; height: 8px; background: var(--accent-gold); border-radius: 50%;"></span>
+                </div>
+                <div class="user-profile-container">
+                    <div class="avatar" id="avatarBtn">EB</div>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="dropdown-header">
+                            <div class="avatar-large">EB</div>
+                            <div class="dropdown-user-info">
+                                <div class="dropdown-user-email" id="userEmailDisplay">elite@stacklymax.com</div>
+                                <div class="dropdown-user-role">Elite Diamond Plus Member</div>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="404.html" class="dropdown-link" data-view="settings"><i class="fa-solid fa-gem"></i> My
+                            Elite
+                            ID</a>
+                        <a href="404.html" class="dropdown-link" data-view="perks"><i class="fa-solid fa-crown"></i>
+                            Exclusive
+                            Perks</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="login.html" class="dropdown-link" style="color: var(--accent-red);"><i
+                                class="fa-solid fa-right-from-bracket"></i> Logout Diamond Portal</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- View Wrapper -->
+        <div class="view-wrapper">
+
+            <!-- OVERVIEW VIEW -->
+            <section class="view-section active" id="overview">
+                <div class="elite-hero">
+                    <div class="elite-content">
+                        <div class="premium-badge" style="margin-bottom: 20px;">DIAMOND MEMBER</div>
+                        <h1>Welcome to the <br> Elite Circle.</h1>
+                        <p>Enjoy streaming in 8K Ultra HD with Dolby Atmos. You have 4 active screen slots remaining
+                            this month.</p>
+                        <button onclick="window.location.href='404.html'"
+                            style="padding: 14px 35px; background: var(--accent-gold); color: black; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; transition: var(--transition);">EXPLORE
+                            4K EXCLUSIVES</button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fa-solid fa-tv stat-icon"></i>
+                        <div class="stat-value">4/4</div>
+                        <div class="stat-label" style="color: var(--text-muted); font-size: 0.8rem;">Active Screens
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fa-solid fa-bolt stat-icon"></i>
+                        <div class="stat-value">8K</div>
+                        <div class="stat-label" style="color: var(--text-muted); font-size: 0.8rem;">Max Resolution
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fa-solid fa-calendar-check stat-icon"></i>
+                        <div class="stat-value">12</div>
+                        <div class="stat-label" style="color: var(--text-muted); font-size: 0.8rem;">Days to Renewal
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fa-solid fa-medal stat-icon"></i>
+                        <div class="stat-value">Platinum</div>
+                        <div class="stat-label" style="color: var(--text-muted); font-size: 0.8rem;">Member Status</div>
+                    </div>
+                </div>
+
+                <!-- NEW: Viewing Insights -->
+                <div class="insights-section">
+                    <div>
+                        <h3 style="font-size: 1.5rem; margin-bottom: 15px;">Viewing Trends</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 25px;">Your viewing time
+                            has increased by <strong>12%</strong> since last week. You prefer 4K HDR content.</p>
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
+                            <div style="display: flex; justify-content: space-between; font-size: 0.8rem;">
+                                <span>8K Quality</span>
+                                <span style="color: var(--accent-gold);">22h</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.8rem;">
+                                <span>4K HDR</span>
+                                <span style="color: var(--accent-gold);">45h</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="graph-container">
+                        <div class="graph-bar-wrap">
+                            <div class="graph-bar" style="height: 40%;"></div>
+                            <span class="graph-label">MON</span>
+                        </div>
+                        <div class="graph-bar-wrap">
+                            <div class="graph-bar" style="height: 65%;"></div>
+                            <span class="graph-label">TUE</span>
+                        </div>
+                        <div class="graph-bar-wrap">
+                            <div class="graph-bar" style="height: 90%;"></div>
+                            <span class="graph-label">WED</span>
+                        </div>
+                        <div class="graph-bar-wrap">
+                            <div class="graph-bar" style="height: 55%;"></div>
+                            <span class="graph-label">THU</span>
+                        </div>
+                        <div class="graph-bar-wrap">
+                            <div class="graph-bar" style="height: 75%;"></div>
+                            <span class="graph-label">FRI</span>
+                        </div>
+                        <div class="graph-bar-wrap">
+                            <div class="graph-bar" style="height: 100%;"></div>
+                            <span class="graph-label">SAT</span>
+                        </div>
+                        <div class="graph-bar-wrap">
+                            <div class="graph-bar" style="height: 85%;"></div>
+                            <span class="graph-label">SUN</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NEW: Continue Watching -->
+                <div class="grid-header">
+                    <h3>Continue Watching</h3>
+                    <a href="404.html"
+                        style="color: var(--accent-gold); text-decoration: none; font-size: 0.85rem; font-weight: 700;">HISTORY
+                        →</a>
+                </div>
+                <div class="elite-grid">
+                    <div class="elite-card">
+                        <span class="elite-tag">ELITE 8K</span>
+                        <img src="assets/movie_space_journey.webp" class="elite-card-img" alt="movie">
+                        <div class="elite-card-body">
+                            <div style="font-weight: 700; margin-bottom: 8px;">The Space Between Us</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%;"></div>
+                            </div>
+                            <div style="color: var(--text-muted); font-size: 0.75rem; margin-top: 10px;">1h 12m left •
+                                4K ATMOS</div>
+                        </div>
+                    </div>
+                    <div class="elite-card">
+                        <span class="elite-tag">PREMIERE</span>
+                        <img src="assets/movie_cyber_city.webp" class="elite-card-img" alt="movie">
+                        <div class="elite-card-body">
+                            <div style="font-weight: 700; margin-bottom: 8px;">Cyber City: Reborn</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 30%;"></div>
+                            </div>
+                            <div style="color: var(--text-muted); font-size: 0.75rem; margin-top: 10px;">2h 05m left •
+                                8K BETA</div>
+                        </div>
+                    </div>
+                    <div class="elite-card">
+                        <span class="elite-tag">ELITE 8K</span>
+                        <img src="assets/movie_dream_weaver.webp" class="elite-card-img" alt="movie">
+                        <div class="elite-card-body">
+                            <div style="font-weight: 700; margin-bottom: 8px;">Dream Weaver</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 90%;"></div>
+                            </div>
+                            <div style="color: var(--text-muted); font-size: 0.75rem; margin-top: 10px;">12m left • 4K
+                                ATMOS</div>
+                        </div>
+                    </div>
+                    <div class="elite-card">
+                        <span class="elite-tag">EXCLUSIVE</span>
+                        <img src="assets/movie_hidden_gems.webp" class="elite-card-img" alt="movie">
+                        <div class="elite-card-body">
+                            <div style="font-weight: 700; margin-bottom: 8px;">Hidden Gems: Vol 2</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 15%;"></div>
+                            </div>
+                            <div style="color: var(--text-muted); font-size: 0.75rem; margin-top: 10px;">2h 45m left •
+                                4K ATMOS</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NEW: Exclusive Early Access -->
+                <div class="grid-header">
+                    <h3>Exclusive Early Access</h3>
+                    <div class="premium-badge" onclick="window.location.href='404.html'" style="cursor: pointer;">NEW
+                        ARRIVALS</div>
+                </div>
+                <div class="elite-grid" style="margin-bottom: 50px;">
+                    <div class="elite-card" style="aspect-ratio: 2/3;">
+                        <img src="assets/movie_solaris_redux.webp" class="elite-card-img" style="aspect-ratio: 2/3;"
+                            alt="movie">
+                        <div
+                            style="position: absolute; bottom: 0; left: 0; right: 0; padding: 25px; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);">
+                            <div style="font-weight: 700; font-size: 1.1rem;">Solaris Redux</div>
+                            <div style="font-size: 0.8rem; color: var(--accent-gold);">Coming Tomorrow</div>
+                        </div>
+                    </div>
+                    <div class="elite-card" style="aspect-ratio: 2/3;">
+                        <img src="assets/movie_beyond_stars.webp" class="elite-card-img" style="aspect-ratio: 2/3;"
+                            alt="movie">
+                        <div
+                            style="position: absolute; bottom: 0; left: 0; right: 0; padding: 25px; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);">
+                            <div style="font-weight: 700; font-size: 1.1rem;">Beyond the Stars</div>
+                            <div style="font-size: 0.8rem; color: var(--accent-gold);">Diamond Only</div>
+                        </div>
+                    </div>
+                    <div class="elite-card" style="aspect-ratio: 2/3;">
+                        <img src="assets/movie_final_hour.webp" class="elite-card-img" style="aspect-ratio: 2/3;"
+                            alt="movie">
+                        <div
+                            style="position: absolute; bottom: 0; left: 0; right: 0; padding: 25px; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);">
+                            <div style="font-weight: 700; font-size: 1.1rem;">The Final Hour</div>
+                            <div style="font-size: 0.8rem; color: var(--accent-gold);">Available Now</div>
+                        </div>
+                    </div>
+                    <div class="elite-card" style="aspect-ratio: 2/3;">
+                        <img src="assets/movie_midnight_protocol.webp" class="elite-card-img" style="aspect-ratio: 2/3;"
+                            alt="movie">
+                        <div
+                            style="position: absolute; bottom: 0; left: 0; right: 0; padding: 25px; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);">
+                            <div style="font-weight: 700; font-size: 1.1rem;">Midnight Protocol</div>
+                            <div style="font-size: 0.8rem; color: var(--accent-gold);">Elite Preview</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DEVICES VIEW -->
+            <section class="view-section" id="devices">
+                <h2 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 35px;">Manage Screens</h2>
+                <div class="device-grid">
+                    <div class="device-card active">
+                        <div class="device-header">
+                            <i class="fa-solid fa-tv" style="font-size: 1.5rem; color: var(--accent-gold);"></i>
+                            <span class="device-status"
+                                style="background: rgba(30, 215, 96, 0.1); color: #1ed760;">Active Now</span>
+                        </div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 1.1rem;">Living Room TV</div>
+                            <div style="color: var(--text-muted); font-size: 0.85rem;">Sony Bravia • 4K HDR</div>
+                        </div>
+                        <button onclick="window.location.href='404.html'"
+                            style="width: 100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid #333; color: white; border-radius: 10px; font-weight: 600;">LOGOUT
+                            DEVICE</button>
+                    </div>
+                    <div class="device-card active">
+                        <div class="device-header">
+                            <i class="fa-solid fa-laptop" style="font-size: 1.5rem; color: var(--accent-gold);"></i>
+                            <span class="device-status"
+                                style="background: rgba(30, 215, 96, 0.1); color: #1ed760;">Active Now</span>
+                        </div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 1.1rem;">MacBook Pro</div>
+                            <div style="color: var(--text-muted); font-size: 0.85rem;">Web Browser • Safari</div>
+                        </div>
+                        <button onclick="window.location.href='404.html'"
+                            style="width: 100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid #333; color: white; border-radius: 10px; font-weight: 600;">LOGOUT
+                            DEVICE</button>
+                    </div>
+                    <div class="device-card">
+                        <div class="device-header">
+                            <i class="fa-solid fa-mobile-screen"
+                                style="font-size: 1.5rem; color: var(--text-muted);"></i>
+                            <span class="device-status"
+                                style="background: rgba(255,255,255,0.05); color: var(--text-muted);">Disconnected</span>
+                        </div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 1.1rem;">iPhone 15 Pro</div>
+                            <div style="color: var(--text-muted); font-size: 0.85rem;">Mobile App • Last active 2h ago
+                            </div>
+                        </div>
+                        <button onclick="window.location.href='404.html'"
+                            style="width: 100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid #333; color: white; border-radius: 10px; font-weight: 600;">LOGOUT
+                            DEVICE</button>
+                    </div>
+                    <div class="device-card">
+                        <div class="device-header">
+                            <i class="fa-solid fa-plus" style="font-size: 1.5rem; color: #333;"></i>
+                        </div>
+                        <div style="text-align: center; padding: 20px 0;">
+                            <div style="font-weight: 700; font-size: 1rem; color: #444;">Available Slot</div>
+                            <div style="color: var(--text-muted); font-size: 0.8rem;">Add a new screen</div>
+                        </div>
+                        <button onclick="window.location.href='404.html'"
+                            style="width: 100%; padding: 10px; background: var(--accent-gold); border: none; color: black; border-radius: 10px; font-weight: 700;">ADD
+                            SCREEN</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DOWNLOADS VIEW -->
+            <section class="view-section" id="downloads">
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 35px;">
+                    <div>
+                        <h2 style="font-size: 1.8rem; font-weight: 800;">Offline Library</h2>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Content ready for travel and offline
+                            viewing</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <button onclick="window.location.href='404.html'"
+                            style="padding: 10px 20px; background: rgba(255,255,255,0.05); border: 1px solid #333; color: white; border-radius: 10px; font-weight: 600; cursor: pointer; transition: var(--transition);">SETTINGS</button>
+                    </div>
+                </div>
+
+                <!-- STORAGE ANALYSIS -->
+                <div class="storage-analysis">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h4 style="font-weight: 700;">Local Storage Analysis</h4>
+                        <div style="font-size: 0.85rem;"><strong>142.5 GB</strong> used of <strong>1 TB</strong></div>
+                    </div>
+                    <div class="storage-bar-multi">
+                        <div class="storage-segment" style="width: 45%; background: var(--accent-gold);"></div>
+                        <div class="storage-segment" style="width: 25%; background: #4a90e2;"></div>
+                        <div class="storage-segment" style="width: 15%; background: #bd10e0;"></div>
+                    </div>
+                    <div class="storage-legend">
+                        <div class="legend-item"><span class="legend-dot"
+                                style="background: var(--accent-gold);"></span> Movies (64GB)</div>
+                        <div class="legend-item"><span class="legend-dot" style="background: #4a90e2;"></span> Series
+                            (32GB)</div>
+                        <div class="legend-item"><span class="legend-dot" style="background: #bd10e0;"></span> System
+                            (12GB)</div>
+                        <div class="legend-item"><span class="legend-dot" style="background: #222;"></span> Available
+                            (856GB)</div>
+                    </div>
+                </div>
+
+                <!-- SMART SYNC CARD -->
+                <div class="sync-card">
+                    <div>
+                        <h4 style="margin-bottom: 5px;">Elite Smart-Sync</h4>
+                        <p style="color: var(--text-muted); font-size: 0.8rem;">Automatically download next episodes of
+                            your active series in 4K.</p>
+                    </div>
+                    <div
+                        style="width: 50px; height: 26px; background: var(--accent-gold); border-radius: 30px; position: relative; cursor: pointer;">
+                        <div
+                            style="position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; background: white; border-radius: 50%;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-header">
+                    <h3>Downloaded Collections</h3>
+                    <a href="404.html"
+                        style="color: var(--text-muted); text-decoration: none; font-size: 0.85rem;">MANAGE
+                        ALL</a>
+                </div>
+                <div class="elite-grid" style="margin-bottom: 40px;">
+                    <div class="collection-card">
+                        <span class="collection-badge">FULL SEASON</span>
+                        <img src="assets/movie_witcher_s3.webp" style="width: 100%; height: 140px; object-fit: cover;"
+                            alt="collection">
+                        <div style="padding: 15px;">
+                            <div style="font-weight: 700; font-size: 0.9rem;">The Witcher: S3</div>
+                            <div style="color: var(--text-muted); font-size: 0.7rem;">8 Episodes • 12.4 GB</div>
+                        </div>
+                    </div>
+                    <div class="collection-card">
+                        <span class="collection-badge" style="background: #4a90e2; color: white;">TRILOGY</span>
+                        <img src="assets/movie_beyond_stars.webp" style="width: 100%; height: 140px; object-fit: cover;"
+                            alt="collection">
+                        <div style="padding: 15px;">
+                            <div style="font-weight: 700; font-size: 0.9rem;">Interstellar Sets</div>
+                            <div style="color: var(--text-muted); font-size: 0.7rem;">3 Movies • 18.2 GB</div>
+                        </div>
+                    </div>
+                    <div class="collection-card">
+                        <span class="collection-badge">LIMITED SERIES</span>
+                        <img src="assets/movie_cyber_city.webp" style="width: 100%; height: 140px; object-fit: cover;"
+                            alt="collection">
+                        <div style="padding: 15px;">
+                            <div style="font-weight: 700; font-size: 0.9rem;">Cyber City 2077</div>
+                            <div style="color: var(--text-muted); font-size: 0.7rem;">6 Episodes • 9.8 GB</div>
+                        </div>
+                    </div>
+                    <div class="collection-card">
+                        <span class="collection-badge" style="background: #bd10e0; color: white;">OFFLINE 8K</span>
+                        <img src="assets/movie_dream_weaver.webp" style="width: 100%; height: 140px; object-fit: cover;"
+                            alt="collection">
+                        <div style="padding: 15px;">
+                            <div style="font-weight: 700; font-size: 0.9rem;">Dreamweaver 8K</div>
+                            <div style="color: var(--text-muted); font-size: 0.7rem;">Special Edition • 14.5 GB</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-header">
+                    <h3>Individual Content</h3>
+                </div>
+                <div class="download-item">
+                    <img src="assets/movie_space_journey.webp" class="download-thumb" alt="movie">
+                    <div style="flex: 1;">
+                        <div style="font-weight: 700;">The Interstellar Journey (4K)</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">2.4 GB • Downloaded today</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-circle-check" style="color: #1ed760; font-size: 1.4rem;"></i>
+                </div>
+                <div class="download-item">
+                    <img src="assets/movie_dune_pt2.webp" class="download-thumb" alt="movie">
+                    <div style="flex: 1;">
+                        <div style="font-weight: 700;">Dune: Part II - Extended Cut</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">4.8 GB • 92% Complete</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 92%;"></div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-pause-circle"
+                        style="color: var(--text-muted); font-size: 1.4rem; cursor: pointer;"></i>
+                </div>
+                <div class="download-item">
+                    <img src="assets/movie_final_hour.webp" class="download-thumb" alt="movie">
+                    <div style="flex: 1;">
+                        <div style="font-weight: 700;">The Final Hour (Elite View)</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">3.2 GB • Expiries in 24d</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-circle-check" style="color: #1ed760; font-size: 1.4rem;"></i>
+                </div>
+            </section>
+
+            <!-- BILLING VIEW -->
+            <section class="view-section" id="billing">
+                <h2 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 35px;">Diamond Billing</h2>
+                <div class="elite-hero"
+                    style="padding: 40px; margin-bottom: 40px; border-color: rgba(212, 175, 55, 0.4);">
+                    <div style="display: flex; gap: 40px; align-items: center; width: 100%; flex-wrap: wrap;">
+                        <div class="diamond-card"
+                            style="width: 320px; height: 190px; background: linear-gradient(135deg, #222 0%, #000 100%); border-radius: 24px; padding: 30px; border: 1px solid rgba(212, 175, 55, 0.3); box-shadow: 0 20px 40px rgba(0,0,0,0.6); display: flex; flex-direction: column; justify-content: space-between;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                <i class="fa-solid fa-crown" style="font-size: 2rem; color: var(--accent-gold);"></i>
+                                <img src="assets/mastercard_logo.webp" style="height: 35px;" alt="mastercard">
+                            </div>
+                            <div style="font-size: 1.3rem; letter-spacing: 3px; font-weight: 600;">**** **** **** 8888
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                                <div>
+                                    <div
+                                        style="font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase;">
+                                        Card Holder</div>
+                                    <div style="font-size: 0.9rem; font-weight: 700;">ELITE MEMBER</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div
+                                        style="font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase;">
+                                        Expires</div>
+                                    <div style="font-size: 0.9rem; font-weight: 700;">08/29</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="flex: 1; min-width: 250px;">
+                            <h3 style="margin-bottom: 10px; color: var(--accent-gold);">Premium Plus Elite Plan</h3>
+                            <p style="color: var(--text-muted); margin-bottom: 25px;">Your next billing amount is
+                                <strong>$19.99</strong>, scheduled for <strong>March 20, 2026</strong>.
+                            </p>
+                            <button onclick="window.location.href='404.html'"
+                                style="padding: 12px 25px; background: rgba(212, 175, 55, 0.1); color: var(--accent-gold); border: 1px solid var(--accent-gold); border-radius: 10px; font-weight: 700; cursor: pointer;">MANAGE
+                                METHOD</button>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 25px;">Invoice History</h3>
+                <div class="stat-card" style="padding: 0; overflow: hidden;">
+                    <div style="overflow-x: auto;">
+                        <table class="billing-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Service</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th style="text-align: right;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Feb 20, 2026</td>
+                                    <td>Premium Plus Membership</td>
+                                    <td style="font-weight: 700;">$19.99</td>
+                                    <td><span style="color: #1ed760; font-weight: 700;">PAID</span></td>
+                                    <td style="text-align: right;"><a href="404.html"
+                                            style="color: var(--accent-gold);"><i class="fa-solid fa-download"></i>
+                                            PDF</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Jan 20, 2026</td>
+                                    <td>Premium Plus Membership</td>
+                                    <td style="font-weight: 700;">$19.99</td>
+                                    <td><span style="color: #1ed760; font-weight: 700;">PAID</span></td>
+                                    <td style="text-align: right;"><a href="404.html"
+                                            style="color: var(--accent-gold);"><i class="fa-solid fa-download"></i>
+                                            PDF</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PERKS VIEW -->
+            <section class="view-section" id="perks">
+                <div class="status-hero">
+                    <div>
+                        <div class="premium-badge" style="margin-bottom: 15px;">TOP 1% MEMBER</div>
+                        <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 10px;">Diamond Elite Status</h2>
+                        <p style="color: var(--text-muted); max-width: 500px;">You are currently at the highest tier of
+                            STACKLYMAX. Enjoy unlimited access to all cinematic features.</p>
+                    </div>
+                </div>
+
+                <div class="perk-stat-grid">
+                    <div class="perk-stat-card">
+                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent-gold);">12.4k</div>
+                        <div
+                            style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; margin-top: 5px;">
+                            4K Hours Saved</div>
+                    </div>
+                    <div class="perk-stat-card">
+                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent-gold);">42</div>
+                        <div
+                            style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; margin-top: 5px;">
+                            Early Accesses</div>
+                    </div>
+                    <div class="perk-stat-card">
+                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent-gold);">100%</div>
+                        <div
+                            style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; margin-top: 5px;">
+                            Server Priority</div>
+                    </div>
+                    <div class="perk-stat-card">
+                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent-gold);">980GB</div>
+                        <div
+                            style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; margin-top: 5px;">
+                            Monthly Data Sync</div>
+                    </div>
+                </div>
+
+                <div class="grid-header">
+                    <h3>Exclusive VIP Offers</h3>
+                    <div class="premium-badge" onclick="window.location.href='404.html'" style="cursor: pointer;">NEW
+                        REWARDS</div>
+                </div>
+                <div class="elite-grid" style="margin-bottom: 40px;">
+                    <div class="vip-offer-card">
+                        <div class="offer-icon"><i class="fa-solid fa-ticket"></i></div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 700;">VIP Movie Premiere</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 10px;">Get
+                                front-row seats to our 8K theater event.</div>
+                            <button onclick="window.location.href='404.html'"
+                                style="padding: 6px 15px; background: var(--accent-gold); color: black; border: none; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer;">CLAIM
+                                TICKET</button>
+                        </div>
+                    </div>
+                    <div class="vip-offer-card">
+                        <div class="offer-icon"><i class="fa-solid fa-gift"></i></div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 700;">Elite Anniversary Kit</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 10px;">Physical
+                                merch kit for 12-month members.</div>
+                            <button onclick="window.location.href='404.html'"
+                                style="padding: 6px 15px; background: rgba(255,255,255,0.05); color: white; border: 1px solid #333; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer;">SHIPPING
+                                DETAILS</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-header">
+                    <h3>Member Platform Benefits</h3>
+                </div>
+                <div class="device-grid">
+                    <div class="stat-card" style="text-align: center;">
+                        <i class="fa-solid fa-bolt-lightning"
+                            style="font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 20px; display: block;"></i>
+                        <h4 style="margin-bottom: 10px;">Instant Streaming</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Priority server access with zero
+                            buffering, even during peak hours.</p>
+                    </div>
+                    <div class="stat-card" style="text-align: center;">
+                        <i class="fa-solid fa-users-rays"
+                            style="font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 20px; display: block;"></i>
+                        <h4 style="margin-bottom: 10px;">Family Vault</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Share your premium library with up to 5
+                            family members on different screens.</p>
+                    </div>
+                    <div class="stat-card" style="text-align: center;">
+                        <i class="fa-solid fa-ear-listen"
+                            style="font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 20px; display: block;"></i>
+                        <h4 style="margin-bottom: 10px;">Spatial Audio</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Full Dolby Atmos & Spatial Sound
+                            support for theater-like immersion.</p>
+                    </div>
+                    <div class="stat-card" style="text-align: center;">
+                        <i class="fa-solid fa-eye-slash"
+                            style="font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 20px; display: block;"></i>
+                        <h4 style="margin-bottom: 10px;">Ad-Free Infinity</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Absolutely zero interruptions or
+                            promoted content across all devices.</p>
+                    </div>
+                    <div class="stat-card" style="text-align: center;">
+                        <i class="fa-solid fa-headset"
+                            style="font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 20px; display: block;"></i>
+                        <h4 style="margin-bottom: 10px;">VIP Concierge</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Direct line to our personal support
+                            agents 24/7/365.</p>
+                    </div>
+                    <div class="stat-card" style="text-align: center;">
+                        <i class="fa-solid fa-star-half-stroke"
+                            style="font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 20px; display: block;"></i>
+                        <h4 style="margin-bottom: 10px;">Early Access</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Watch major originals up to 48 hours
+                            before the global premiere.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS VIEW -->
+            <section class="view-section" id="settings">
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 35px;">
+                    <div>
+                        <h2 style="font-size: 1.8rem; font-weight: 800;">Elite Settings</h2>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Configure your ultimate cinematic
+                            experience</p>
+                    </div>
+                    <div style="color: var(--accent-gold); font-size: 0.8rem; font-weight: 700;">v2.4.1-ELITE (BETA)
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="left-col">
+                        <!-- PERFORMANCE MONITOR -->
+                        <div class="performance-card">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                                <h4 style="font-weight: 700;">Streaming Performance</h4>
+                                <span style="font-size: 0.75rem; color: #1ed760;"><i class="fa-solid fa-circle"></i>
+                                    OPTIMAL</span>
+                            </div>
+                            <div class="monitor-bar">
+                                <div class="monitor-tick active" style="height: 40%;"></div>
+                                <div class="monitor-tick active" style="height: 60%;"></div>
+                                <div class="monitor-tick active" style="height: 55%;"></div>
+                                <div class="monitor-tick active" style="height: 80%;"></div>
+                                <div class="monitor-tick active" style="height: 70%;"></div>
+                                <div class="monitor-tick active" style="height: 95%;"></div>
+                                <div class="monitor-tick active" style="height: 85%;"></div>
+                                <div class="monitor-tick active" style="height: 100%;"></div>
+                                <div class="monitor-tick active" style="height: 90%;"></div>
+                                <div class="monitor-tick" style="height: 40%;"></div>
+                                <div class="monitor-tick" style="height: 30%;"></div>
+                                <div class="monitor-tick" style="height: 20%;"></div>
+                            </div>
+                            <div
+                                style="display: flex; justify-content: space-between; margin-top: 15px; font-size: 0.75rem; color: var(--text-muted);">
+                                <span>Real-time Bitrate</span>
+                                <span>124.5 Mbps (8K Peak)</span>
+                            </div>
+                        </div>
+
+                        <div class="toggle-group">
+                            <h4
+                                style="margin-bottom: 20px; font-size: 1.1rem; border-left: 3px solid var(--accent-gold); padding-left: 15px;">
+                                Visual Fidelity</h4>
+                            <div class="toggle-item">
+                                <div>
+                                    <div style="font-weight: 600;">8K Streaming Beta</div>
+                                    <div style="color: var(--text-muted); font-size: 0.75rem;">Experimental ultra-res
+                                        rendering</div>
+                                </div>
+                                <div class="toggle-switch active">
+                                    <div class="toggle-thumb"></div>
+                                </div>
+                            </div>
+                            <div class="toggle-item">
+                                <div>
+                                    <div style="font-weight: 600;">HDR10+ & Vision</div>
+                                    <div style="color: var(--text-muted); font-size: 0.75rem;">Dynamic range
+                                        optimization</div>
+                                </div>
+                                <div class="toggle-switch active">
+                                    <div class="toggle-thumb"></div>
+                                </div>
+                            </div>
+                            <div class="toggle-item">
+                                <div>
+                                    <div style="font-weight: 600;">AI Upscaling</div>
+                                    <div style="color: var(--accent-gold); font-size: 0.75rem; font-weight: 700;">
+                                        DIAMOND EXCLUSIVE</div>
+                                </div>
+                                <div class="toggle-switch">
+                                    <div class="toggle-thumb"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="right-col">
+                        <div class="toggle-group">
+                            <h4
+                                style="margin-bottom: 20px; font-size: 1.1rem; border-left: 3px solid var(--accent-gold); padding-left: 15px;">
+                                Audio Mastery</h4>
+                            <div class="toggle-item">
+                                <div>
+                                    <div style="font-weight: 600;">Lossless Audio (Hi-Res)</div>
+                                    <div style="color: var(--text-muted); font-size: 0.75rem;">Uncompressed 24-bit audio
+                                        stream</div>
+                                </div>
+                                <div class="toggle-switch">
+                                    <div class="toggle-thumb"></div>
+                                </div>
+                            </div>
+                            <div class="toggle-item">
+                                <div>
+                                    <div style="font-weight: 600;">Spatial Atmos 360</div>
+                                    <div style="color: var(--text-muted); font-size: 0.75rem;">Full theater object-based
+                                        sound</div>
+                                </div>
+                                <div class="toggle-switch active">
+                                    <div class="toggle-thumb"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="toggle-group"
+                            style="border: 1px solid rgba(255,255,255,0.05); background: transparent;">
+                            <h4
+                                style="margin-bottom: 20px; font-size: 1.1rem; border-left: 3px solid #ff4444; padding-left: 15px;">
+                                Security & Privacy</h4>
+                            <div class="toggle-item">
+                                <div>
+                                    <div style="font-weight: 600;">Login Notifications</div>
+                                    <div style="color: var(--text-muted); font-size: 0.75rem;">Alert me for all new
+                                        device logins</div>
+                                </div>
+                                <div class="toggle-switch active">
+                                    <div class="toggle-thumb"></div>
+                                </div>
+                            </div>
+                            <div class="toggle-item">
+                                <div>
+                                    <div style="font-weight: 600;">Two-Factor Auth</div>
+                                    <div style="color: var(--text-muted); font-size: 0.75rem;">Secure your Diamond
+                                        account</div>
+                                </div>
+                                <button onclick="window.location.href='404.html'"
+                                    style="padding: 5px 12px; background: rgba(255,255,255,0.05); border: 1px solid #333; color: white; border-radius: 6px; font-size: 0.7rem; font-weight: 700;">MANAGE</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const sidebar = document.getElementById('sidebar');
+                    const mobileToggle = document.getElementById('mobileToggle');
+                    const sidebarClose = document.getElementById('sidebarClose');
+                    const sidebarOverlay = document.getElementById('sidebarOverlay');
+                    const navLinks = document.querySelectorAll('.nav-link[data-view]');
+                    const views = document.querySelectorAll('.view-section');
+
+                    // Mobile Navigation Logic
+                    mobileToggle.addEventListener('click', () => {
+                        sidebar.classList.add('active');
+                        sidebarOverlay.classList.add('active');
+                    });
+
+                    const closeMenu = () => {
+                        sidebar.classList.remove('active');
+                        sidebarOverlay.classList.remove('active');
+                    };
+
+                    sidebarClose.addEventListener('click', closeMenu);
+                    sidebarOverlay.addEventListener('click', closeMenu);
+
+                    // View Management Logic
+                    navLinks.forEach(link => {
+                        link.addEventListener('click', () => {
+                            const targetView = link.getAttribute('data-view');
+
+                            // Update Active Nav
+                            navLinks.forEach(l => l.classList.remove('active'));
+                            link.classList.add('active');
+
+                            // View Transition
+                            const currentView = document.querySelector('.view-section.active');
+                            const nextView = document.getElementById(targetView);
+
+                            if (currentView === nextView) return;
+
+                            gsap.to(currentView, {
+                                opacity: 0,
+                                y: 10,
+                                duration: 0.3,
+                                onComplete: () => {
+                                    currentView.classList.remove('active');
+                                    nextView.classList.add('active');
+                                    gsap.fromTo(nextView,
+                                        { opacity: 0, y: -10 },
+                                        { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }
+                                    );
+                                }
+                            });
+
+                            if (window.innerWidth <= 768) closeMenu();
+                        });
+                    });
+
+                    // Initial Entrances
+                    gsap.from(".sidebar", { x: -100, opacity: 0, duration: 1, ease: "power4.out" });
+                    gsap.from(".top-header", { y: -50, opacity: 0, duration: 0.8, delay: 0.2 });
+                    gsap.from(".view-section.active > *", {
+                        opacity: 0,
+                        y: 20,
+                        stagger: 0.1,
+                        duration: 0.8,
+                        delay: 0.4,
+                        ease: "power3.out"
+                    });
+
+                    // --- Elite Profile Dropdown Logic ---
+                    const avatarBtn = document.getElementById('avatarBtn');
+                    const profileDropdown = document.getElementById('profileDropdown');
+                    const emailDisplay = document.getElementById('userEmailDisplay');
+
+                    // Retrieve email from localStorage
+                    const savedEmail = localStorage.getItem('userEmail');
+                    if (savedEmail) {
+                        emailDisplay.textContent = savedEmail;
+                    }
+
+                    avatarBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        profileDropdown.classList.toggle('active');
+                        if (profileDropdown.classList.contains('active')) {
+                            gsap.fromTo(profileDropdown,
+                                { opacity: 0, y: 15 },
+                                { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.7)" }
+                            );
+                        }
+                    });
+
+                    document.addEventListener('click', (e) => {
+                        if (!profileDropdown.contains(e.target) && e.target !== avatarBtn) {
+                            profileDropdown.classList.remove('active');
+                        }
+                    });
+
+                    // Handle Escape key to close
+                    document.addEventListener('keydown', (e) => {
+                        if (e.key === 'Escape') {
+                            profileDropdown.classList.remove('active');
+                        }
+                    });
+
+                    // Toggle Switch Logic
+                    const toggleSwitches = document.querySelectorAll('.toggle-switch');
+                    toggleSwitches.forEach(sw => {
+                        sw.addEventListener('click', () => {
+                            sw.classList.toggle('active');
+                        });
+                    });
+
+                    // Preloader Logic (Robust)
+                    function removePreloader() {
+                        const preloader = document.getElementById('preloader');
+                        if (preloader && !preloader.classList.contains('fade-out')) {
+                            preloader.classList.add('fade-out');
+                            document.body.classList.remove('loading');
+                            setTimeout(() => preloader.remove(), 800);
+                        }
+                    }
+
+                    const preloaderFallback = setTimeout(removePreloader, 5000);
+
+                    window.addEventListener('load', () => {
+                        clearTimeout(preloaderFallback);
+                        removePreloader();
+                    });
+
+                    if (document.readyState === 'complete') {
+                        clearTimeout(preloaderFallback);
+                        removePreloader();
+                    }
+                });
+            </script>
+</body>
+
+</html>

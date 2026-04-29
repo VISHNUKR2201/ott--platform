@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | STACKLYMAX Premium Streaming</title>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP for Premium Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --accent-red: #e50914;
+            --bg-color: #0b0b0b;
+            --darker-bg: #050505;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 4%;
+        }
+
+        /* 1. Services Hero Section - Ultra-Premium Refresh */
+        .services-hero {
+            height: 100vh;
+            background: #000;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            /* Space for header */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .services-hero-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%),
+                url('assets/pexels-israyosoy-30570305.webp');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+            transform: scale(1.1);
+            /* For parallax initial state */
+        }
+
+        /* Red Glow Aura */
+        .hero-glow {
+            position: absolute;
+            top: 20%;
+            left: -10%;
+            width: 50%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(229, 9, 20, 0.15) 0%, transparent 70%);
+            z-index: 2;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        .hero-content-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .hero-glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            padding: 60px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            max-width: 850px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-red);
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            line-height: 0.9;
+            letter-spacing: -4px;
+            color: #fff;
+            position: relative;
+        }
+
+        .hero-title span {
+            color: var(--accent-red);
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--accent-red);
+            font-weight: 700;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: #ccc;
+            max-width: 600px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        /* Floating Stats/Features */
+        .hero-features {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .feature-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .feature-val {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .feature-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-red);
+        }
+
+
+        /* 2. Service Grid Sections */
+        .service-section {
+            padding: 100px 0;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .service-image {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            transition: transform 0.5s ease;
+        }
+
+        .service-image:hover {
+            transform: scale(1.02);
+        }
+
+        .service-tag {
+            color: var(--accent-red);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .service-h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            line-height: 1.1;
+        }
+
+        .service-p {
+            font-size: 1.1rem;
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .service-content {
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-section:hover .service-content {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(229, 9, 20, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .service-content::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(229, 9, 20, 0.05) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .service-section:hover .service-content::after {
+            opacity: 1;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+            font-weight: 500;
+            color: #ccc;
+            transition: color 0.3s ease;
+        }
+
+        .service-section:hover .feature-item {
+            color: #fff;
+        }
+
+        .feature-item i {
+            color: var(--accent-red);
+            font-size: 1.1rem;
+        }
+
+        /* 3. Pricing Section */
+        .pricing-section {
+            padding: 120px 0;
+            background-color: var(--darker-bg);
+            text-align: center;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .pricing-card {
+            background: var(--glass-bg);
+            padding: 60px 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-card.premium {
+            border: 2px solid var(--accent-red);
+            background: rgba(229, 9, 20, 0.05);
+            transform: scale(1.05);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-15px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-red);
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .plan-price {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            opacity: 0.6;
+        }
+
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 40px 0;
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .plan-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 1.05rem;
+        }
+
+        .btn-pricing {
+            width: 100%;
+            padding: 18px;
+            border-radius: 50px;
+            border: none;
+            background: #fff;
+            color: #000;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .premium .btn-pricing {
+            background: var(--accent-red);
+            color: #fff;
+        }
+
+        .btn-pricing:hover {
+            background: var(--accent-red);
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* 4. Support Callout */
+        .cta-section {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(to right, #e50914, #9b060d);
+            border-radius: 40px;
+            margin: 100px 4%;
+        }
+
+        .cta-h2 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        /* Mobile Responsive Fixes */
+        #main-header:not(.scrolled) .logo img {
+            filter: drop-shadow(0 0 5px #fff) brightness(1.5);
+        }
+
+        #main-header:not(.scrolled) .nav-links a {
+            color: #fff !important;
+        }
+
+        #main-header:not(.scrolled) .nav-links a::after {
+            background-color: #fff;
+        }
+
+        #main-header:not(.scrolled) .btn-login {
+            color: #fff !important;
+            border-color: #fff;
+        }
+
+        #main-header:not(.scrolled) .btn-login:hover {
+            color: var(--accent-red) !important;
+            background-color: #fff;
+        }
+
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 4rem;
+                letter-spacing: -2px;
+            }
+
+            .hero-glass-card {
+                padding: 40px 30px;
+                margin-top: 80px;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 60px auto;
+            }
+
+            .pricing-card.premium {
+                transform: scale(1);
+            }
+
+            .service-h2 {
+                font-size: 2.5rem;
+            }
+
+            .service-section:nth-of-type(even) .service-image {
+                order: 2;
+            }
+
+            .service-section:nth-of-type(even) .service-content {
+                order: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .hero-description {
+                font-size: 1.1rem;
+            }
+
+            .hero-features {
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .feature-val {
+                font-size: 1.5rem;
+            }
+
+            .cta-h2 {
+                font-size: 2.5rem;
+            }
+
+            .services-hero {
+                height: auto;
+                min-height: 100vh;
+                padding: 120px 0 80px;
+            }
+
+            .hero-glass-card {
+                padding: 30px 20px;
+                margin-top: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-features {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+
+            .feature-item:last-child {
+                grid-column: span 2;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body class="loading">
+    <!-- Revolver Preloader -->
+    <div id="preloader" class="rdr-loader-wrapper">
+        <div class="rdr-revolver-loader">
+            <div class="rdr-hammer"></div>
+
+            <div class="rdr-smoke-container">
+                <div class="rdr-smoke"></div>
+                <div class="rdr-smoke"></div>
+            </div>
+
+            <div class="rdr-sparks">
+                <div class="rdr-spark"></div>
+                <div class="rdr-spark"></div>
+                <div class="rdr-spark"></div>
+            </div>
+
+            <svg class="rdr-ring-svg" viewBox="0 0 100 100">
+                <circle class="rdr-ring-bg" cx="50" cy="50" r="45"></circle>
+                <circle class="rdr-ring-fill" cx="50" cy="50" r="45"></circle>
+            </svg>
+
+            <div class="rdr-cylinder">
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+            </div>
+
+            <div class="rdr-text-wrapper">
+                <span class="rdr-text">Loading</span>
+                <span class="rdr-text-sub">Story Mode</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exact Header from index.html -->
+    <header id="main-header">
+        <nav class="container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.webp" alt="STACKLYMAX Logo">
+            </a>
+
+            <!-- Desktop Navigation -->
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="services.html" style="color: var(--accent-red);">Services</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="login.html" class="btn-login">Login</a></li>
+            </ul>
+
+            <!-- Mobile Toggle -->
+            <div class="menu-toggle" id="mobile-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+        <div class="drawer-header">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.webp" alt="STACKLYMAX Logo">
+            </a>
+            <div class="close-drawer" id="close-drawer">
+                <i class="fa-solid fa-xmark"></i>
+            </div>
+        </div>
+        <ul class="mobile-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="login.html" class="btn-login" style="margin-top: 20px; text-align: center;">Login</a></li>
+        </ul>
+    </div>
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+
+    <!-- 1. Ultra-Premium Services Hero Section -->
+    <section class="services-hero">
+        <div class="services-hero-bg"></div>
+        <div class="hero-glow"></div>
+
+        <div class="container hero-content-wrapper">
+            <div class="hero-glass-card">
+                <div class="hero-reveal-wrap">
+                    <span class="hero-subtitle">Premium Experience</span>
+                    <h1 class="hero-title">Elevate Your<br><span>Viewpoint</span></h1>
+                    <p class="hero-description">Immersion is not just a feature; it's our standard. Experience
+                        ultra-crisp
+                        8K visuals paired with revolutionary spatial audio for every moment.</p>
+
+                    <div class="hero-features">
+                        <div class="feature-item">
+                            <span class="feature-val">8K Ultra</span>
+                            <span class="feature-label">Resolution</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-val">Instant</span>
+                            <span class="feature-label">Sync Tech</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-val">Spatial</span>
+                            <span class="feature-label">Audio Field</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        </div>
+    </section>
+
+    <!-- 2. Services List (5 Sections) -->
+
+    <!-- Service 1: Ultra 4K HDR -->
+    <section class="service-section">
+        <div class="container service-grid">
+            <div class="service-content reveal-left">
+                <span class="service-tag">Visual Perfection</span>
+                <h2 class="service-h2">Ultra 8K HDR Streaming</h2>
+                <p class="service-p">Witness every detail with unparalleled clarity. Our proprietary streaming engine
+                    delivers stunning 8K resolution with deep blacks and vibrant colors that pop off the screen.</p>
+                <div class="feature-item"><i class="fa-solid fa-circle-check"></i> 8K Ultra High Definition</div>
+                <div class="feature-item"><i class="fa-solid fa-circle-check"></i> Dynamic HDR10+ Support</div>
+                <div class="feature-item"><i class="fa-solid fa-circle-check"></i> Low-Latency Rendering</div>
+            </div>
+            <img src="assets/service_4k.webp" alt="8K TV" class="service-image reveal-right">
+        </div>
+    </section>
+
+    <!-- Service 2: Multi-Device Sync -->
+    <section class="service-section" style="background-color: var(--darker-bg);">
+        <div class="container service-grid">
+            <img src="assets/service_sync.webp" alt="Devices" class="service-image reveal-left">
+            <div class="service-content reveal-right">
+                <span class="service-tag">Seamless Mobility</span>
+                <h2 class="service-h2">Multi-Device Synchronization</h2>
+                <p class="service-p">Start a movie on your TV and finish it on your train ride home. Our cloud-sync
+                    technology ensures your progress, watchlists, and preferences follow you across every device.</p>
+                <div class="feature-item"><i class="fa-solid fa-circle-check"></i> Unlimited Device Pairing</div>
+                <div class="feature-item"><i class="fa-solid fa-circle-check"></i> Instant State Cloud Sync</div>
+                <div class="feature-item"><i class="fa-solid fa-circle-check"></i> Optimized Mobile Data Mode</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service 3: Offline Content -->
+    <section class="service-section">
+        <div class="container service-grid">
+            <div class="service-content reveal-left">
+                <span class="service-tag">Watch Anywhere</span>
+                <h2 class="service-h2">Unlimited Offline Downloads</h2>
+                <p class="service-p">Traveling? No Internet? No problem. Download your favorite shows and movies to your
+                    local device in full quality and watch them anywhere in the world.</p>
+                <div class="feature-item"><i class="fa-solid fa-circle-check"></i> One-Tap Local Saves</div>
+                <div class="feature-item"><i class="fa-solid fa-circle-check"></i> Background Data Fetching</div>
+                <div class="feature-item"><i class="fa-solid fa-circle-check"></i> Expiring Auto-Cleanup</div>
+            </div>
+            <img src="assets/service_offline.webp" alt="Offline Watching" class="service-image reveal-right">
+        </div>
+    </section>
+
+    <!-- Service 4: AI Recommendations -->
+    <section class="service-section" style="background-color: var(--darker-bg);">
+        <div class="container service-grid">
+            <img src="assets/service_ai.webp" alt="AI Discovery" class="service-image reveal-left">
+            <div class="service-content reveal-right">
+                <span class="service-tag">Personal Curated</span>
+                <h2 class="service-h2">Smart AI Discovery</h2>
+                <p class="service-p">Stop searching and start watching. Our advanced machine learning algorithms analyze
+                    your tastes to recommend stories you are guaranteed to love.</p>
+                <div class="feature-item"><i class="fa-solid fa-circle-check"></i> Deep Preference Analysis</div>
+                <div class="feature-item"><i class="fa-solid fa-circle-check"></i> Real-Time Mood detection</div>
+                <div class="feature-item"><i class="fa-solid fa-circle-check"></i> Global Trending Insights</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service 5: Family Sharing -->
+    <section class="service-section">
+        <div class="container service-grid">
+            <div class="service-content reveal-left">
+                <span class="service-tag">Community First</span>
+                <h2 class="service-h2">Premium Family Sharing</h2>
+                <p class="service-p">Share the magic with those who matter most. Create up to 5 profiles per account,
+                    each with its own personalized history and parental control settings.</p>
+                <div class="feature-item"><i class="fa-solid fa-circle-check"></i> Individual Profiles</div>
+                <div class="feature-item"><i class="fa-solid fa-circle-check"></i> Advanced Child Filters</div>
+                <div class="feature-item"><i class="fa-solid fa-circle-check"></i> Watch Party Support</div>
+            </div>
+            <img src="assets/service_family.webp" alt="Family Sharing" class="service-image reveal-right">
+        </div>
+    </section>
+
+    <!-- 3. Pricing Section -->
+    <section class="pricing-section">
+        <div class="container">
+            <span class="service-tag">Simple Pricing</span>
+            <h2 class="service-h2">Choose Your Plan</h2>
+            <div class="pricing-grid">
+                <!-- Basic -->
+                <div class="pricing-card reveal-up">
+                    <h3 class="plan-name">Starter</h3>
+                    <div class="plan-price">$9.99<span>/mo</span></div>
+                    <ul class="plan-features">
+                        <li>1 Screen Support</li>
+                        <li>Full HD Resolution</li>
+                        <li>Unlimited Content</li>
+                        <li>Standard Audio</li>
+                    </ul>
+                    <a href="404.html" class="btn-pricing"
+                        style="text-decoration:none; display:block; text-align:center;">Choose Plan</a>
+                </div>
+                <!-- Premium -->
+                <div class="pricing-card premium reveal-up">
+                    <h3 class="plan-name">Pro (Popular)</h3>
+                    <div class="plan-price">$19.99<span>/mo</span></div>
+                    <ul class="plan-features">
+                        <li>3 Screen Support</li>
+                        <li>4K Ultra HDR</li>
+                        <li>Dolby Atmos Audio</li>
+                        <li>Offline Downloads</li>
+                    </ul>
+                    <a href="404.html" class="btn-pricing"
+                        style="text-decoration:none; display:block; text-align:center;">Choose Plan</a>
+                </div>
+                <!-- Ultra -->
+                <div class="pricing-card reveal-up">
+                    <h3 class="plan-name">Cinematic</h3>
+                    <div class="plan-price">$29.99<span>/mo</span></div>
+                    <ul class="plan-features">
+                        <li>5 Screen Support</li>
+                        <li>8K Master Quality</li>
+                        <li>Priority Support</li>
+                        <li>Early Access Titles</li>
+                    </ul>
+                    <a href="404.html" class="btn-pricing"
+                        style="text-decoration:none; display:block; text-align:center;">Choose Plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CTA Section -->
+    <section class="cta-section reveal-up">
+        <div class="container">
+            <h2 class="cta-h2">Join the Future of<br>Streaming Today</h2>
+            <p style="margin-bottom: 40px; font-size: 1.2rem;">Start your 7-day free trial. No commitments, cancel
+                anytime.</p>
+            <a href="404.html" class="btn-login"
+                style="background: #fff; color: #e50914; padding: 20px 60px; font-size: 1.5rem; border: none; text-decoration:none; display:inline-block; border-radius:10px; font-weight:700;">Start
+                Free Trial</a>
+        </div>
+    </section>
+
+    <!-- Premium footer Section -->
+    <footer id="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: Branding & Socials -->
+                <div class="footer-col brand-col">
+                    <a href="index.html" class="footer-logo logo">
+                        <img src="assets/logo.webp" alt="STACKLYMAX Logo">
+                    </a>
+                    <p class="footer-desc">We deliver an effortless, refined viewing experience — with premium content
+                        designed to elevate your journey, lifestyle, and every destination.</p>
+                    <div class="social-links">
+                        <a href="404.html" class="social-box"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="404.html" class="social-box"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="404.html" class="social-box"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="404.html" class="social-box"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Sections -->
+                <div class="footer-col">
+                    <h4 class="footer-title">Sections</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fa-solid fa-arrow-right"></i> Home</a></li>
+                        <li><a href="aboutus.html"><i class="fa-solid fa-arrow-right"></i> About Us</a></li>
+                        <li><a href="services.html"><i class="fa-solid fa-arrow-right"></i> Services</a></li>
+                        <li><a href="blog.html"><i class="fa-solid fa-arrow-right"></i> Blog</a></li>
+                        <li><a href="contact.html"><i class="fa-solid fa-arrow-right"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Pages -->
+                <div class="footer-col">
+                    <h4 class="footer-title">Pages</h4>
+                    <ul class="footer-links">
+                        <li><a href="404.html"><i class="fa-solid fa-arrow-right"></i> Home</a></li>
+                        <li><a href="404.html"><i class="fa-solid fa-arrow-right"></i> License</a></li>
+                        <li><a href="404.html"><i class="fa-solid fa-arrow-right"></i> Changelog</a></li>
+                        <li><a href="404.html"><i class="fa-solid fa-arrow-right"></i> Style Guide</a></li>
+                        <li><a href="404.html"><i class="fa-solid fa-arrow-right"></i> Movie Detail</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Newsletter -->
+                <div class="footer-col newsletter-col">
+                    <h4 class="footer-title">Newsletter</h4>
+                    <p class="newsletter-text">Join our circle and be the first to hear about new movies, special
+                        experiences, and curated offers.</p>
+                    <form class="newsletter-form" action="404.html" method="GET">
+                        <div class="input-group">
+                            <input type="email" placeholder="Email Address" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary submit-btn">Submit</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; Copyright - STACKLYMAX | Designed by <span class="white">Stackly</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Premium Hero Entry Animation
+        const tl = gsap.timeline();
+        tl.from(".hero-glass-card", { opacity: 0, x: -50, filter: "blur(10px)", duration: 1.5, ease: "power4.out" })
+            .from(".hero-subtitle", { opacity: 0, x: -30, duration: 0.8, ease: "power3.out" }, "-=1")
+            .from(".hero-title", { opacity: 0, y: 30, duration: 1, ease: "power4.out" }, "-=0.6")
+            .from(".hero-description", { opacity: 0, y: 20, duration: 0.8, ease: "power3.out" }, "-=0.8")
+            .from(".feature-item", { opacity: 0, y: 20, duration: 0.8, stagger: 0.15, ease: "power3.out" }, "-=0.6")
+            .from(".scroll-discovery", { opacity: 0, y: -20, duration: 1, ease: "power3.out" }, "-=0.5");
+
+        // Parallax Effect for Background
+        gsap.to(".services-hero-bg", {
+            y: "15%",
+            scrollTrigger: {
+                trigger: ".services-hero",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            }
+        });
+
+        // Scroll Reveals
+        gsap.utils.toArray(".reveal-left").forEach(el => {
+            gsap.from(el, { scrollTrigger: { trigger: el, start: "top 95%", once: true }, x: -100, opacity: 0, duration: 1.2, ease: "power3.out", clearProps: "all" });
+        });
+
+        // Right Reveals
+        gsap.utils.toArray(".reveal-right").forEach(el => {
+            gsap.from(el, { scrollTrigger: { trigger: el, start: "top 95%", once: true }, x: 100, opacity: 0, duration: 1.2, ease: "power3.out", clearProps: "all" });
+        });
+
+        // Up Reveals
+        gsap.utils.toArray(".reveal-up").forEach(el => {
+            gsap.from(el, { scrollTrigger: { trigger: el, start: "top 98%", once: true }, y: 100, opacity: 0, duration: 1, stagger: 0.2, ease: "power3.out", clearProps: "all" });
+        });
+
+        // Mobile Menu Script (Exact same as index.html)
+        const toggle = document.getElementById('mobile-toggle');
+        const drawer = document.getElementById('mobile-drawer');
+        const closeBtn = document.getElementById('close-drawer');
+        const overlay = document.getElementById('drawer-overlay');
+
+        const toggleMenu = () => {
+            drawer.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = drawer.classList.contains('active') ? 'hidden' : '';
+        };
+
+        if (toggle) toggle.addEventListener('click', toggleMenu);
+        if (closeBtn) closeBtn.addEventListener('click', toggleMenu);
+        if (overlay) overlay.addEventListener('click', overlayClick => toggleMenu());
+
+        // Preloader Logic (Robust)
+        function removePreloader() {
+            const preloader = document.getElementById('preloader');
+            if (preloader && !preloader.classList.contains('fade-out')) {
+                preloader.classList.add('fade-out');
+                document.body.classList.remove('loading');
+                setTimeout(() => preloader.remove(), 800);
+            }
+        }
+
+        const preloaderFallback = setTimeout(removePreloader, 5000);
+
+        window.addEventListener('load', () => {
+            clearTimeout(preloaderFallback);
+            removePreloader();
+        });
+
+        if (document.readyState === 'complete') {
+            clearTimeout(preloaderFallback);
+            removePreloader();
+        }
+
+        // Header scroll effect
+        window.onscroll = () => {
+            const h = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                h.classList.add('scrolled');
+                gsap.to(h, { backgroundColor: "rgba(0, 0, 0, 0.95)", padding: "10px 0", duration: 0.3 });
+            } else {
+                h.classList.remove('scrolled');
+                gsap.to(h, { backgroundColor: "transparent", padding: "20px 0", duration: 0.3 });
+            }
+        };
+    </script>
+</body>
+
+</html>

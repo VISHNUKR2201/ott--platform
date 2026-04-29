@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | STACKLYMAX Premium Streaming</title>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP for Premium Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --accent-red: #e50914;
+            --bg-color: #0b0b0b;
+            --darker-bg: #050505;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 4%;
+        }
+
+        /* 1. Blog Hero Section */
+        .blog-hero {
+            height: 70vh;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), var(--bg-color)),
+                url('assets/pexels-tima-miroshnichenko-7991153.webp');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-red);
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        /* 2. Featured Post */
+        .featured-section {
+            padding: 100px 0;
+            margin-top: -100px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .featured-card {
+            background: var(--darker-bg);
+            border-radius: 30px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .featured-img-box {
+            height: 500px;
+            overflow: hidden;
+        }
+
+        .featured-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .featured-card:hover .featured-img {
+            transform: scale(1.05);
+        }
+
+        .featured-content {
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .post-tag {
+            background: var(--accent-red);
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            width: fit-content;
+            margin-bottom: 20px;
+        }
+
+        .featured-h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .featured-p {
+            color: #999;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* 3. Blog Grid */
+        .blog-grid-section {
+            padding: 80px 0;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .blog-card {
+            background: var(--glass-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-red);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .blog-card-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .blog-card-content {
+            padding: 30px;
+        }
+
+        .blog-card-h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .blog-card-p {
+            color: #888;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .read-more {
+            color: var(--accent-red);
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: gap 0.3s;
+        }
+
+        .read-more:hover {
+            gap: 15px;
+        }
+
+        /* 4. Categories Section - Premium Ticker */
+        .categories-section {
+            padding: 120px 0;
+            background: var(--darker-bg);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ticker-container {
+            width: 100%;
+            padding: 40px 0;
+            position: relative;
+        }
+
+        .category-ticker {
+            display: flex;
+            gap: 30px;
+            white-space: nowrap;
+            will-change: transform;
+        }
+
+        .category-item {
+            min-width: 320px;
+            height: 180px;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            flex-shrink: 0;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .category-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.6) grayscale(0.3);
+            transition: all 0.6s ease;
+        }
+
+        .category-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 60%);
+            display: flex;
+            align-items: flex-end;
+            padding: 25px;
+            z-index: 2;
+        }
+
+        .category-item h4 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease;
+        }
+
+        .category-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--accent-red);
+            box-shadow: 0 15px 30px rgba(229, 9, 20, 0.2);
+        }
+
+        .category-item:hover img {
+            filter: brightness(0.8) grayscale(0);
+            transform: scale(1.1);
+        }
+
+        .category-item:hover h4 {
+            transform: translateY(0);
+            color: var(--accent-red);
+        }
+
+        /* Ticker Gradient Fades */
+        .categories-section::before,
+        .categories-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 15%;
+            height: 100%;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .categories-section::before {
+            left: 0;
+            background: linear-gradient(to right, var(--darker-bg), transparent);
+        }
+
+        .categories-section::after {
+            right: 0;
+            background: linear-gradient(to left, var(--darker-bg), transparent);
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .featured-card {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-img-box {
+                height: 350px;
+            }
+
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .blog-hero {
+                height: 50vh;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+                padding: 0 5%;
+            }
+
+            .featured-section {
+                padding: 60px 0;
+                margin-top: 0;
+            }
+
+            .featured-content {
+                padding: 40px 20px;
+            }
+
+            .featured-h2 {
+                font-size: 2.22rem;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-ticker {
+                gap: 20px;
+            }
+
+            .category-item {
+                min-width: 260px;
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .category-item {
+                min-width: 220px;
+                height: 140px;
+            }
+        }
+
+        .newsletter-box {
+            background: linear-gradient(45deg, #1a1a1a, #0b0b0b);
+            padding: 80px 40px;
+            border-radius: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+            border: 1px solid var(--accent-red);
+        }
+
+        .news-input-group {
+            display: flex;
+            max-width: 600px;
+            margin: 40px auto 0;
+            gap: 10px;
+        }
+
+        .news-input {
+            flex: 1;
+            padding: 20px 30px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            outline: none;
+        }
+
+        .news-btn {
+            background: var(--accent-red);
+            color: #fff;
+            border: none;
+            padding: 0 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .news-btn:hover {
+            transform: scale(1.05);
+            background: #ff0f1a;
+        }
+
+        /* Mobile Utility */
+        #main-header:not(.scrolled) .logo img {
+            filter: drop-shadow(0 0 5px #fff) brightness(1.5);
+        }
+
+        #main-header:not(.scrolled) .nav-links a {
+            color: #fff !important;
+        }
+
+        #main-header:not(.scrolled) .btn-login {
+            color: #fff !important;
+            border-color: #fff;
+        }
+
+        @media (max-width: 1024px) {
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .featured-card {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-img-box {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .featured-h2 {
+                font-size: 2rem;
+            }
+
+            .news-input-group {
+                flex-direction: column;
+            }
+
+            .news-btn {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body class="loading">
+    <!-- Revolver Preloader -->
+    <div id="preloader" class="rdr-loader-wrapper">
+        <div class="rdr-revolver-loader">
+            <div class="rdr-hammer"></div>
+
+            <div class="rdr-smoke-container">
+                <div class="rdr-smoke"></div>
+                <div class="rdr-smoke"></div>
+            </div>
+
+            <div class="rdr-sparks">
+                <div class="rdr-spark"></div>
+                <div class="rdr-spark"></div>
+                <div class="rdr-spark"></div>
+            </div>
+
+            <svg class="rdr-ring-svg" viewBox="0 0 100 100">
+                <circle class="rdr-ring-bg" cx="50" cy="50" r="45"></circle>
+                <circle class="rdr-ring-fill" cx="50" cy="50" r="45"></circle>
+            </svg>
+
+            <div class="rdr-cylinder">
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+                <div class="rdr-chamber">
+                    <div class="rdr-bullet"></div>
+                    <div class="rdr-dead-eye-x"></div>
+                </div>
+            </div>
+
+            <div class="rdr-text-wrapper">
+                <span class="rdr-text">Loading</span>
+                <span class="rdr-text-sub">Story Mode</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header (Exact same as index.html) -->
+    <header id="main-header">
+        <nav class="container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.webp" alt="STACKLYMAX Logo">
+            </a>
+
+            <!-- Desktop Navigation -->
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="blog.html" style="color: var(--accent-red);">Blog</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="login.html" class="btn-login">Login</a></li>
+            </ul>
+
+            <!-- Mobile Toggle -->
+            <div class="menu-toggle" id="mobile-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+        <div class="drawer-header">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.webp" alt="STACKLYMAX Logo">
+            </a>
+            <div class="close-drawer" id="close-drawer">
+                <i class="fa-solid fa-xmark"></i>
+            </div>
+        </div>
+        <ul class="mobile-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="login.html" class="btn-login" style="margin-top: 20px; text-align: center;">Login</a></li>
+        </ul>
+    </div>
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+
+    <!-- 1. Blog Hero Section -->
+    <section class="blog-hero">
+        <div class="container hero-reveal">
+            <span class="hero-subtitle">Latest Updates</span>
+            <h1 class="hero-title">Cinematic<br>Reflections</h1>
+            <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto; color: #ccc;">Insights, behind-the-scenes
+                stories, and the future of global streaming.</p>
+        </div>
+    </section>
+
+    <!-- 2. Featured Post -->
+    <section class="featured-section">
+        <div class="container">
+            <div class="featured-card reveal-up">
+                <div class="featured-img-box">
+                    <img src="assets/pexels-israyosoy-30570305.webp"
+                        alt="Featured Story" class="featured-img">
+                </div>
+                <div class="featured-content">
+                    <span class="post-tag">Original Inside</span>
+                    <h2 class="featured-h2">Redefining The 8K Streaming Horizon</h2>
+                    <p class="featured-p">Explore how our proprietary AI-upscaling technology is transforming older
+                        classics into modern masterpieces. A deep dive into the STACKLYMAX engineering vault.</p>
+                    <a href="404.html" class="read-more">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Blog Grid -->
+    <section class="blog-grid-section">
+        <div class="container">
+            <div class="blog-grid">
+                <!-- Blog Card 1 -->
+                <div class="blog-card reveal-up">
+                    <img alt="Blog 1" src="assets/pexels-cottonbro-8263318.webp" class="blog-card-img">
+                    <div class="blog-card-content">
+                        <span class="post-tag" style="background: rgba(255,255,255,0.1); color: #fff;">Industry</span>
+                        <h3 class="blog-card-h3">The Future of Interactive Storytelling</h3>
+                        <p class="blog-card-p">From branching narratives to emotional AI, witness the next step in film
+                            evolution.</p>
+                        <a href="404.html" class="read-more">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <!-- Blog Card 2 -->
+                <div class="blog-card reveal-up">
+                    <img alt="Blog 2" src="assets/pexels-pavel-danilyuk-7234272.webp" class="blog-card-img">
+                    <div class="blog-card-content">
+                        <span class="post-tag" style="background: rgba(255,255,255,0.1); color: #fff;">Technology</span>
+                        <h3 class="blog-card-h3">Dolby Atmos: Immersive Audio Explored</h3>
+                        <p class="blog-card-p">How spatial audio is creating a sphere of sound that transports you into
+                            the movie.</p>
+                        <a href="404.html" class="read-more">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <!-- Blog Card 3 -->
+                <div class="blog-card reveal-up">
+                    <img alt="Blog 3" src="assets/pexels-keith-pottinger-133115999-15511010.webp" class="blog-card-img">
+                    <div class="blog-card-content">
+                        <span class="post-tag" style="background: rgba(255,255,255,0.1); color: #fff;">News</span>
+                        <h3 class="blog-card-h3">Expanding to European Markets</h3>
+                        <p class="blog-card-p">STACKLYMAX officially launches across 12 new territories this summer.</p>
+                        <a href="404.html" class="read-more">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Categories -->
+    <section class="categories-section">
+        <div class="container" style="text-align: center;">
+            <span class="hero-subtitle">Premium Topics</span>
+            <h2 class="featured-h2">Search By Category</h2>
+        </div>
+
+        <div class="ticker-container">
+            <div class="category-ticker" id="category-ticker">
+                <!-- Item 1 -->
+                <div class="category-item">
+                    <img src="assets/pexels-tima-miroshnichenko-7991153.webp"
+                        alt="Cinema News">
+                    <div class="category-overlay">
+                        <h4>Cinema News</h4>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="category-item">
+                    <img src="assets/alin-surdu-j5GCqQM3eYA-unsplash.webp"
+                        alt="Tech Reviews">
+                    <div class="category-overlay">
+                        <h4>Tech Reviews</h4>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="category-item">
+                    <img src="assets/pexels-israyosoy-30570305.webp"
+                        alt="Original Series">
+                    <div class="category-overlay">
+                        <h4>Original Series</h4>
+                    </div>
+                </div>
+                <!-- Item 4 -->
+                <div class="category-item">
+                    <img src="assets/pexels-sebastiaan9977-1480690.webp"
+                        alt="Interviews">
+                    <div class="category-overlay">
+                        <h4>Interviews</h4>
+                    </div>
+                </div>
+                <!-- Item 5 -->
+                <div class="category-item">
+                    <img src="assets/pexels-pavel-danilyuk-7234272.webp"
+                        alt="Behind Scenes">
+                    <div class="category-overlay">
+                        <h4>Behind Scenes</h4>
+                    </div>
+                </div>
+                <!-- Item 6 -->
+                <div class="category-item">
+                    <img src="assets/pexels-tima-miroshnichenko-7991158.webp"
+                        alt="8K Mastering">
+                    <div class="category-overlay">
+                        <h4>8K Mastering</h4>
+                    </div>
+                </div>
+
+                <!-- Duplicate for seamless loop -->
+                <div class="category-item">
+                    <img src="assets/pexels-tima-miroshnichenko-7991153.webp"
+                        alt="Cinema News">
+                    <div class="category-overlay">
+                        <h4>Cinema News</h4>
+                    </div>
+                </div>
+                <div class="category-item">
+                    <img src="assets/alin-surdu-j5GCqQM3eYA-unsplash.webp"
+                        alt="Tech Reviews">
+                    <div class="category-overlay">
+                        <h4>Tech Reviews</h4>
+                    </div>
+                </div>
+                <div class="category-item">
+                    <img src="assets/pexels-israyosoy-30570305.webp"
+                        alt="Original Series">
+                    <div class="category-overlay">
+                        <h4>Original Series</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Newsletter -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-box reveal-up">
+                <h2 class="featured-h2" style="margin-bottom: 10px;">Stay Ahead Of The Curve</h2>
+                <p style="color: #999;">Join 50,000+ film enthusiasts receiving weekly cinematic insights.</p>
+                <form class="news-input-group" action="404.html" method="GET">
+                    <input type="email" class="news-input" placeholder="Enter your email address" required>
+                    <button type="submit" class="news-btn">Subscribe Now</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium footer Section -->
+    <footer id="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: Branding & Socials -->
+                <div class="footer-col brand-col">
+                    <a href="index.html" class="footer-logo logo">
+                        <img src="assets/logo.webp" alt="STACKLYMAX Logo">
+                    </a>
+                    <p class="footer-desc">We deliver an effortless, refined viewing experience — with premium content
+                        designed to elevate your journey, lifestyle, and every destination.</p>
+                    <div class="social-links">
+                        <a href="404.html" class="social-box"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="404.html" class="social-box"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="404.html" class="social-box"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="404.html" class="social-box"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Sections -->
+                <div class="footer-col">
+                    <h4 class="footer-title">Sections</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fa-solid fa-arrow-right"></i> Home</a></li>
+                        <li><a href="aboutus.html"><i class="fa-solid fa-arrow-right"></i> About Us</a></li>
+                        <li><a href="services.html"><i class="fa-solid fa-arrow-right"></i> Services</a></li>
+                        <li><a href="blog.html"><i class="fa-solid fa-arrow-right"></i> Blog</a></li>
+                        <li><a href="contact.html"><i class="fa-solid fa-arrow-right"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Pages -->
+                <div class="footer-col">
+                    <h4 class="footer-title">Pages</h4>
+                    <ul class="footer-links">
+                        <li><a href="404.html"><i class="fa-solid fa-arrow-right"></i> Home</a></li>
+                        <li><a href="404.html"><i class="fa-solid fa-arrow-right"></i> License</a></li>
+                        <li><a href="404.html"><i class="fa-solid fa-arrow-right"></i> Changelog</a></li>
+                        <li><a href="404.html"><i class="fa-solid fa-arrow-right"></i> Style Guide</a></li>
+                        <li><a href="404.html"><i class="fa-solid fa-arrow-right"></i> Movie Detail</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Newsletter -->
+                <div class="footer-col newsletter-col">
+                    <h4 class="footer-title">Newsletter</h4>
+                    <p class="newsletter-text">Join our circle and be the first to hear about new movies, special
+                        experiences, and curated offers.</p>
+                    <form class="newsletter-form" action="404.html" method="GET">
+                        <div class="input-group">
+                            <input type="email" placeholder="Email Address" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary submit-btn">Submit</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; Copyright - STACKLYMAX | Designed by <span class="white">Stackly</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Reveal
+        gsap.from(".hero-reveal > *", { y: 50, opacity: 0, duration: 1.2, stagger: 0.3, ease: "power4.out" });
+
+        // Scroll Reveals
+        gsap.utils.toArray(".reveal-up").forEach(el => {
+            gsap.from(el, {
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 95%",
+                    once: true
+                },
+                y: 60,
+                opacity: 0,
+                duration: 1,
+                ease: "power3.out",
+                clearProps: "all"
+            });
+        });
+
+        // Header scroll effect
+        window.onscroll = () => {
+            const h = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                gsap.to(h, { backgroundColor: "rgba(0,0,0,0.95)", padding: "10px 0", duration: 0.3 });
+            } else {
+                gsap.to(h, { backgroundColor: "transparent", padding: "20px 0", duration: 0.3 });
+            }
+        };
+
+        // Mobile Menu Script (Synchronized)
+        const toggle = document.getElementById('mobile-toggle');
+        const drawer = document.getElementById('mobile-drawer');
+        const closeBtn = document.getElementById('close-drawer');
+        const overlay = document.getElementById('drawer-overlay');
+
+        const toggleMenu = () => {
+            drawer.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = drawer.classList.contains('active') ? 'hidden' : '';
+        };
+
+        if (toggle) toggle.addEventListener('click', toggleMenu);
+        if (closeBtn) closeBtn.addEventListener('click', toggleMenu);
+        if (overlay) overlay.addEventListener('click', toggleMenu);
+
+        // Category Ticker Animation (Infinite Loop)
+        const ticker = document.getElementById('category-ticker');
+        if (ticker) {
+            const items = ticker.innerHTML;
+            ticker.innerHTML += items; // Double items for seamlessness
+
+            gsap.to(ticker, {
+                xPercent: -50,
+                duration: 40,
+                ease: "none",
+                repeat: -1
+            });
+
+            ticker.addEventListener('mouseleave', () => gsap.to(ticker, { timeScale: 1, duration: 0.8 }));
+        }
+
+        // Preloader Logic (Robust)
+        function removePreloader() {
+            const preloader = document.getElementById('preloader');
+            if (preloader && !preloader.classList.contains('fade-out')) {
+                preloader.classList.add('fade-out');
+                document.body.classList.remove('loading');
+                setTimeout(() => preloader.remove(), 800);
+            }
+        }
+
+        const preloaderFallback = setTimeout(removePreloader, 5000);
+
+        window.addEventListener('load', () => {
+            clearTimeout(preloaderFallback);
+            removePreloader();
+        });
+
+        if (document.readyState === 'complete') {
+            clearTimeout(preloaderFallback);
+            removePreloader();
+        }
+    </script>
+</body>
+
+</html>
